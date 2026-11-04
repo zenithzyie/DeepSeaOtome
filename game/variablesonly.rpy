@@ -49,4 +49,5 @@ default muralstatuedialogue = False
 default lookedatplants = False
 default mural = False
 default keystone = False
+default caressing = False
 ######################################################################

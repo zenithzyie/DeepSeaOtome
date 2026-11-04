@@ -57,7 +57,7 @@ label ch3_office_temple:
 
     y "I will, thank you."
 
-    c "Oh, and [y]? Do try to use the door when you next leave your room."
+    c "Oh, and [y] Finch? Do try to use the door when you next leave your room."
 
     c "I'm afraid our windows won't survive another one of your daring escapades."
 
@@ -98,7 +98,7 @@ label ch3_office_temple:
 
     p "..."
 
-    ny neutral "The prince looks as though he'd rather be anywhere else..."
+    ny neutral "The prince looks as though he'd rather be anywhere else."
 
     y "I'll be in your care today."
 
@@ -117,10 +117,6 @@ label ch3_office_temple:
     $ speaking_char = "Thioran"
 
     ny mermaid nervous "He leads me out of the city, keeping a quick and determined pace."
-
-#    ny mermaid neutral "..."
-#    "..."
-#    ny nervous "..."
 
     "The silence between us is tense and uneasy."
 
@@ -142,13 +138,15 @@ label ch3_office_temple:
 
     "We continue to swim along without a word."
 
-    "Eventually, we arrive at an old building."
+    scene bg sea:
+        fit "contain"
+    with fade
+    show thioran frown at thioran_center with dissolve
+    $ speaking_char = "Thioran"
 
-    y "Oh, is this it?"
+    ny mermaid neutral "Eventually, we arrive at an old building."
 
-    p "Yes."
-
-    "It reminds me of the drawings of ancient mausoleums in my father's books."
+    "I don't think anyone has visited this place in a long time."
 
     y "Thank you for guiding me here."
 
@@ -163,24 +161,57 @@ label ch3_office_temple:
 
     y "Well, I'm sure Lord Cetus has his reasons!"
 
-    "Prince Thioran scoffs and moves toward the door."
+    p "..."
+
+    "He pushes the entryway open, and I follow him inside."
 
     play sound "audio/sfx_heavyDoorClose.ogg" fadeout 2.0 volume 0.5
 
-    "It opens slowly, like it's been sealed shut for a long time, and I follow him inside."
-
     #SCENE CHANGE - TEMPLE INTERIOR
 
-    scene bg temple:
-        fit "contain"
+#    scene bg temple:
+#        fit "contain"
+#    with dissolve
+
+    scene bg testing:
+        align (0.5, 1.0)
+        pos (0.5, 1.44)
+        zoom 0.34
     with dissolve
 
+    window auto hide
+    show bg testing:
+        linear 6 pos (0.5, 1.0) zoom 0.34
+    with Pause(6.10)
+
+    show bg testing:
+        pos (0.5, 1.0) zoom 0.34
+
+    window auto show
+
     y mermaid shocked "Oh, wow...How beautiful."
+    show thioran frown at thioran_center with dissolve
+    $ speaking_char = "Thioran"
 
-    ny neutral "This place must have been rather important, once. {w=0.2}But now, all I can feel is a strange and inexplicable sadness."
-    "We must be the first visitors in a long time."
+    "I wish I could take a picture, but I’d better not take my camera out in front of the prince."
 
-    ny nervous "I wish I could take a picture, but I'd better not take my camera out in front of the prince."
+    scene bg testing:
+        align (0.5, 1.0)
+        pos (0.5, 1.0)
+        zoom 0.34
+    with dissolve
+
+    window auto hide
+    show bg testing:
+        linear 3 pos (0.5, 1.46) zoom 0.34
+    with Pause(3.10)
+
+    show bg testing:
+        pos (0.5, 1.46) zoom 0.34
+
+    window auto show
+
+    ny mermaid sad "A strange sort of sadness settles over me. {w=0.2}This place must have been rather important once."
 
     show thioran frown at thioran_center with dissolve
     $ speaking_char = "Thioran"
@@ -192,13 +223,17 @@ label ch3_office_temple:
     "Let's see... Cetus did tell me the relic could be anything."
 
 label statuepuzzlestart:
+    show thioran neutral
     menu:
         ny neutral "[ lookaroundtemple ]"
     #After the first choice "Where should I look next?"
 ################################################################################################################################################################
         "Study the murals.":
             if mural:
-                "Murals are cool!!!!!"
+                "These murals show the founding story of Maris Lumina."
+                #Each of the mural CGs will display for the player to look at
+                #Gallery will have all mural CGs under one image and the player can click through them.
+
                 jump statuepuzzlestart
 
             else:
@@ -215,14 +250,15 @@ label statuepuzzlestart:
 
             #(Mural) Choice:
                 menu:
-                    "What should I say?"
+                    "What should I do?"
+                    #minus thio points
                     "Pretend you know what he's talking about.":
                         y "Oh right. Haha, of course. The founding story."
                         "I quickly glance at the walls."
                         y "The one where the...pink...starfish conquered the blue jellyfish land."
                         p "Enough. This isn't the time for your japery."
                         y nervous "..."
-                        p"..."
+                        p "..."
                         p "Are you acting like this because you truly do not know?"
                         y "I'm sorry. I'm from...really far away. I haven't heard about it before."
 
@@ -232,57 +268,44 @@ label statuepuzzlestart:
                         y nervous "..."
                         p "..."
                         p "...You're serious? You truly do not know?"
-                        y "I'm from...really far away.  I haven't heard about it before."
+                        y "I'm from...really far away. I haven't heard about it before."
 
                 p "Still, how can that be possible?"
                 p "Perhaps the encounter with the siren has scrambled your memories."
-
                 p "...Pay attention then. I'll explain it just this once."
 
                 #Show mural CG 1
-                p "They say that a very time ago, before life as we know it today, the sea was shrouded in complete darkness."
-                p "It was an era where all were ruled by the Great Ones, higher beings that could bend reality to their will."
+                p "A very long time ago, before life as we know it today, the sea was shrouded in complete darkness."
+                p "It was a time where all were ruled by the Great Ones, ancient beings that could bend reality to their will."
+                p "Powerless to stop them, merkind lived bleak and wretched lives."
 
                 #Show mural CG 2
-                p "Merkind struggled. Their longing and hope for better days gave life to a being named Lumina."
+                p "But eventually, their longing and hope for better days gave life to a being named Lumina."
                 p "Lumina was made of light itself, the first to ever exist in the world."
-                p "She rallied mers together, to fight against the Great Ones and break away from their rule."
+                p "She rallied the seas together, to fight against the Great Ones and break away from their rule."
 
                 #Show mural CG 3
                 p "Among those who joined her was one named Maris."
-                p "They say she was frail but clever, and once snuck close to the Great Ones to observe them."
+                p "She was frail but clever, and once snuck close to the Great Ones to observe them."
                 p "It was there she learned the secrets of magic, which she brought back with her to teach to those of her village."
 
                 #Show mural CG 4
-                p "Together they fought against the Great Ones and won."
-                p "But Maris had been struck a fatal blow through the chest, and died."
-                p "Lumina was then crowned the first king of all merkind, and Maris's students helped her build the city we know today."
+                p "Now armed with magic and light, they rose up against the Great Ones and vanquished them once and for all."
+                p "But their victory was not without a cost."
+                p "Maris had been struck a fatal blow through her chest, and succumbed to her wounds shortly after."
 
-                y "Wow...that's incredible. I had no idea there was a story like that."
+                #Show mural CG 5
+                p "Lumina was then crowned the first king of merkind."
+                p "The Students who had learned magic from Maris helped build the city of Maris Lumina as we know it today."
 
-                menu:
-                    "Could anyone learn magic like Maris did?":
-                        #(+1 Cetus)
-                        $ cetus_points += 1
-                        p "No. Magic died out ages ago. Only a few remain who still practice it, but that."
-                        y "I see..."
-                        y "Well that's unfortunate."
+                y "Wow...that's incredible."
 
-                    "Is Lumina your ancestor?":
-                        #(+1 Thio)
-                        $ prince_points += 1
-                        p "Yes. It is the duty of her descendants to be the guiding light of the sea."
-                        y "A guiding light..."
-                        y "That's big shoes to fill.."
-                        p "Shoes?"
-                        y "ermm its just a saying from my town haha."
-
-                "Everyone up on land would never believe mermaids have a kind of history like this."
+                "I had no idea there was a story like that."
 
                 #If Festival Asked is True:
                 if askedaboutfestival:
                     p "Yesterday, you had asked if there was a festival coming up."
-                    p "I had thought you were mocking me at the time...but yes, it is one to celebrate our founding day."
+                    p "I had thought it to be mockery at the time...but yes, it is a festival to celebrate the anniversary of our founding day."
                     y "So that's what it was?"
 
                 #If Festival Asked is False:
@@ -293,6 +316,33 @@ label statuepuzzlestart:
                 y veryhappy "Thank you for explaining it to me, Prince Thioran!"
 
                 p "..."
+
+                menu:
+                    ny neutral "Still, there’s another thing I’m curious about."
+                    "Could anyone learn magic like Maris did?":
+                        #(+1 Cetus)
+                        $ cetus_points += 1
+                        p "No. Only those descended from Maris’s students can use magic now."
+                        p "The King Regent is one of them."
+                        y "And Skylla?"
+                        show thioran frown
+                        p "Yes."
+                        y "Ah, I see."
+                        "It would have been great if I could learn magic to undo the curse myself…"
+                        "I guess I’d better make sure I find that relic for Cetus."
+
+                    "Is Lumina your ancestor?":
+                        #(+1 Thio)
+                        $ prince_points += 1
+                        p "Yes. It is the duty of her descendants to be the guiding light of the sea."
+                        y "A guiding light…it sounds like you have some big shoes to fill."
+                        p "Shoes?"
+                        y "Oh! It's, er, a saying from my hometown."
+                        y "It just sounds like you’ve got a lot to live up to."
+                        p "..."
+                        p "Enough questions. We didn’t come here for idle chatter."
+                        "Seems that’s all I can get out of him for now."
+
                 jump statuepuzzlestart
 ################################################################################################################################################################
         "Investigate the statue.":
@@ -302,147 +352,224 @@ label statuepuzzlestart:
 
         #If murals is False:
             if mural == False:
-                "There's a statue of a beautiful mermaid at the end of the temple. She's looking upwards, as though searching for something out of reach."
+                "There's a statue of a beautiful mermaid at the end of the temple."
 
         #If murals is True:
             if (mural == True and muralstatuedialogue == False):
-                y "This must be Maris! I wonder if there's a statue of Lumina around here too?"
+                y "This must be Maris! Is Lumina’s statue here too?"
                 p "Lumina's statue was built to be in the heart of the city. You won't find it here."
                 y "Oh...Is that so?"
                 "Come to think of it, I do remember seeing a statue in the city. It was much bigger than this though."
                 "I wonder why they didn't build them next to each other? Is it because only Lumina became the king?"
-                "Still...It's a bit sad to see that they're separated."
+                "...It's a bit sad to see that they're separated."
                 #makes this only play once if player comes back to it
                 $ muralstatuedialogue = True
 
             #(Statue) Choice:
-            menu:
-                "I wonder..."
-                "Inspect it further.":
-            #If no keystone + no mural:
-                    if (keystone == False and mural == False and nokeystoneattempt1 == False):
-                        "Maybe the relic is hidden somewhere on the statue?"
-                        y "Hello? Miss Statue?"
-                        "I try knocking on the statue. There's no response from it, but..."
-                        p "What are you doing?"
-                        y "Oh, nothing! Haha... Just paying my respects."
-                        p "By trying to break her? Cease that immediately."
-                        "Okay, so that didn't work. Maybe I should go look around some more."
-                        #makes this only play once if player comes back to it
-                        $ nokeystoneattempt1 = True
+
+        #If no keystone + no mural:
+            if (keystone == False and mural == False and nokeystoneattempt1 == False):
+                "Maybe the relic is hidden somewhere on the statue?"
+                y "Hello? Miss Statue?"
+                "I try knocking on the statue. There's no response from it, but..."
+                p "What are you doing?"
+                y "Oh, nothing! Just paying my respects."
+                p "By trying to break her? Cease that immediately."
+                "Okay, so that didn't work. I should go look around some more."
+                #makes this only play once if player comes back to it
+                $ nokeystoneattempt1 = True
+                jump statuepuzzlestart
+
+    #If no keystone + no mural, tried this already:
+            if (keystone == False and mural == False and nokeystoneattempt1 == True):
+                "I still don't know what to do here. Maybe I should go look around some more."
+                jump statuepuzzlestart
+
+    #If no keystone + mural:
+            if (keystone == False and mural == True and nokeystoneattempt2 == False):
+                if nokeystoneattempt1 == False:
+                    "Maybe the relic is hidden somewhere on the statue?"
+                "Prince Thioran did say that Maris was struck through the chest. It'd make sense if the relic was hidden in her heart, right?"
+                "I pat down the statue."
+                "There's no response from it, but..."
+                show thioran perturbed
+                p "What are you doing? Why are you caressing the statue?"
+                y "{i}Huh?{/i}" with screenShake
+                y "Oh, no, I was just...er..."
+                p "..."
+                y "..."
+                "The prince looks rather perturbed."
+                "I must be missing something. I should go look around some more."
+                #makes this only play once if player comes back to it
+                $ nokeystoneattempt2 = True
+                $ caressing = True
+                jump statuepuzzlestart
+
+    #If no keystone + mural, tried this already:
+            if (keystone == False and mural == True and nokeystoneattempt2 == True):
+                p "..."
+                "If I keep poking around Maris's statue without a plan, Prince Thioran will probably start getting suspicious."
+                "I should keep looking..."
+                jump statuepuzzlestart
+
+    #If keystone is True:
+            if keystone == True:
+                "Maybe I could do something with this flower I found?"
+    #(Keystone) Choice:
+                menu givemarisflower:
+                    "Place the flower on the statue..."
+
+                    "In her eye.":
+                        "I hold the flower up and press it against her eye."
+                        "..."
+                        "It kind of looks like she's wearing an eyepatch."
+                        "Maybe I should try something else."
+                        jump givemarisflower
+
+                    "In her hand.":
+                        "I place it in the palm of her outstretched hand."
+                        "Won't you accept this, miss?"
+                        "Nothing happens."
+                        "Hmm. That's not right."
+                        "Maybe I should try something else."
+                        jump givemarisflower
+
+    #If murals is True:
+                    "In her chest." if mural:
+                        if caressing:
+                            "I can feel Prince Thioran giving me an odd look. I hope this works this time..."
+                        else:
+                            "Prince Thioran did say that Maris was struck through the chest."
+
+                        "I carefully place the flower over where her heart would be."
+                        jump statuepuzzlefinished
+
+                    "Return":
                         jump statuepuzzlestart
 
-            #If no keystone + no mural, tried this already:
-                    if (keystone == False and mural == False and nokeystoneattempt1 == True):
-                        "I still don't know what to do here. Maybe I should go look around some more."
-                        jump statuepuzzlestart
-
-            #If no keystone + mural:
-                    if (keystone == False and mural == True and nokeystoneattempt2 == False):
-                        "Maybe the relic is hidden somewhere on the statue?"
-                        "Prince Thioran did say that Maris was struck through the chest. It'd make sense if the relic was hidden in her heart, right?"
-                        "I pat down the statue."
-                        "There's no response from it, but..."
-                        p "What are you doing? Why are you caressing the statue?"
-                        y "{i}Huh?{/i}" with screenShake
-                        y "Oh no! I was just...just, dusting her off!"
-                        p "..."
-                        "The prince looks rather perturbed."
-                        "I must be missing something. I should go look around some more."
-                        #makes this only play once if player comes back to it
-                        $ nokeystoneattempt2 = True
-                        jump statuepuzzlestart
-
-            #If no keystone + mural, tried this already:
-                    if (keystone == False and mural == True and nokeystoneattempt2 == True):
-                        p "..."
-                        "If I keep poking around Maris's statue without a plan, Prince Thioran will probably start getting suspicious."
-                        "I should keep looking..."
-                        jump statuepuzzlestart
-
-            #If keystone is True:
-                    if keystone == True:
-                        "Maybe I could do something with this gem I found?"
-            #(Keystone) Choice:
-                        menu:
-                            "Use the stone on the statue..."
-
-                            "In her eye.":
-                                "I hold the stone up and press it against her eye."
-                                "..."
-                                "It kind of looks like she's wearing an eyepatch."
-                                "As pretty as her eyes may have been, I don't think this would quite fit."
-                                jump statuepuzzlestart
-
-                            "In her hand.":
-                                "I place it in the palm of her outstretched hand."
-                                "Won't you accept this, miss?"
-                                "Nothing happens."
-                                "Hmm. That's not right."
-                                jump statuepuzzlestart
-
-            #If murals is True:
-                            "In her chest." if mural:
-                                "There's a small divot in the statue's chest."
-                                "I carefully place the stone inside."
-                                jump statuepuzzlefinished
-
-                "Return":
-                    "I think I'll look at this later..."
-                    jump statuepuzzlestart
 ################################################################################################################################################################
         "Examine the plants.":
             $ lookaroundtemplenumber += 1
             if lookaroundtemplenumber >= 1:
                 $ lookaroundtemple = "Where should I look next?"
 
-            if not lookedatplants:
-                "This place really feels unattended. There's vegetation everywhere."
-                y "Excuse me, Prince Thioran?"
-                p "..."
-                "Though he doesn't say anything, he turns to acknowledge me."
-                y "Why would such an important place be abandoned?"
-                p "This temple used to be part of the festival celebrations, but that practice has long since faded away."
-                p "Since then, there's been no need to tend to this place any longer."
-                y "That's a shame. It's a beautiful place."
-                p "It is..."
-                "He gives me a funny look but says nothing else as he turns away."
-                "Despite the plants having taken up residence here, the building itself seems to be intact."
-                "Oh?"
-                $ lookedatplants = True
+            if lookedatplants:
+                "Thalassa flowers are blooming here."
+                jump statuepuzzlestart
 
+            "The building itself seems intact but the plants have taken over everything."
+
+            "I swim closer to get a better look."
+
+            "This plant is blooming with dozens of pale blue flowers."
+
+            p "Did you find something?"
+
+            y "I was just looking at the flowers. I haven’t seen this kind before."
+
+            p "Thalassa flowers. They used to be grown here as part of the festival."
+
+            p "Seems they’ve grown wild in the absence of a caretaker."
+
+            y "Wow…well they look very beautiful."
+
+            p "focus JUNE FINCH. Hmmp."
+            y "hahah sure…"
+
+            hide thioran with dissolve
             #(Plants) Choice:
             menu:
-                "Those plants over there look different somehow."
-                "Check it out.":
-                    $keystone = True
-                    "I swim closer to get a better look. This plant is blooming with dozens of pale blue flowers."
-                    "I reach out to touch one and notice something nestled beneath all the foliage."
-                    "It feels warm to the touch."
-                    "I feel oddly drawn to it."
-                    "Could this be the relic?"
-                    "But why didn't Cetus just get it himself? Maybe there's more to it...{w}I'd better keep looking for now."
-                    p "Did you find something?"
-                    p "What is that?"
-                    y "I think I found some kind of stone."
-                    "The prince does not look very impressed."
-                    p "This is an old temple. There are many stones here."
-                    y "Well...that's true."
-                    "Still, it can't hurt to hold onto it."
+                "It couldn't hurt to take one, right?"
+                "Pluck a flower from the vines.":
+                    #+cetus
+                    "I discreetly pick a flower."
+                    "It looks rather elegant. It seems like the kind of thing Cetus might like."
+                    $ keystone = True
+                    $ lookedatplants = True
                     jump statuepuzzlestart
 
-                "Stay here.":
-                    "Let me go look at the other things first."
-                    "I'll come back to this later."
+                "Pick a fallen flower from the ground.":
+                    #+thio
+                    "I discreetly pick up a flower off the ground."
+                    "The blue coloring reminds me of the prince."
+                    "...though I should keep that to myself."
+                    $ keystone = True
+                    $ lookedatplants = True
                     jump statuepuzzlestart
 
     #When June finishes the puzzle:
 label statuepuzzlefinished:
-    "The stone fits perfectly."
-    "The stone starts glowing, emitting a bright blue light."
+    y "..."
+
+    "The flower starts glowing, emitting a soft light."
+
     y "Oh!"
-    #show prince angry
-    p "What are you doing? You can't mess around with magic stuff, it's dangerous."
+
+    show thioran angry
+    p "What are you doing? Let go of that!"
+
+    "The prince quickly pulls my hand away from the statue."
+
+    "When the light fades, a small object floats down into my hand."
+
+    show black:
+        alpha 0.5
+    show hairpin:
+        zoom 0.2
+        xalign 0.5
+        ypos 156
+    with dissolve
+
+    "It feels warm to the touch."
+
+    "Is this the relic Cetus was talking about?"
+
+    "It looks a bit like the hairpin I used to escape my room."
+
+    hide black
+    hide hairpin
+    show thioran neutral
+    with dissolve
+
+    p "...It seems to have chosen you."
+
+    p "Nevermind that. What were you thinking?"
+
+    p "You cannot be so reckless when you see magic. That could have gone very differently."
+
+    y sad "Oh, I’m sorry. I didn’t think it’d be dangerous."
+
+
+    y shocked "You’re not hurt, are you?"
+
+    "Prince Thioran lets out a long sigh."
+
+    p "We will bring this to Lord Cetus immediately."
+    p "Whether this relic is related to the siren or not, it will be safest in his hands."
+    y happy "Yes! Let’s do that."
+    "whew"
+    "He moves to exit the temple. I follow, but can’t help but pause a moment and turn to admire the interior one last time."
+    "I hope this place will have more visitors again in time."
+
+    scene bg sea:
+        fit "contain"
+    with fade
+    show thioran frown at thioran_center with dissolve
+    $ speaking_char = "Thioran"
+
+    ny mermaid neutral "The open ocean greets us. And then suddenly…a storm appears. What is thissss"
+
+    "They exit the temple. They swim out and uh oh. Who’s this?? SKYLLA"
+    y "Gasp! Skylla"
+    p "YOUUUUUUUUU!!!!!!"
+    p "Looks like my uncle was right after all. This wasn’t a waste of time. He wasn’t trying to placate me. Yay."
+    "The storm goes Kapow"
+    y "LOOK OUT THIOOOOOO"
+    "June swims in to protect thio from a thingie. Thio notices"
+    p "Bah. Sea witch got away. But thanks for your help or whatever. I guess you’re not all bad."
+
+
+
 
 
     jump endofdemo

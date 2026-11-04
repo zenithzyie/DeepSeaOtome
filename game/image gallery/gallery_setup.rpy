@@ -85,7 +85,7 @@ image bg skylla cave = ("images/bgs/bg skylla cave1.jpg")
 image bg throneroom = ("images/bgs/bg throneroom.jpg")
 image bg underground market = ("images/bgs/bg underground market.jpg")
 image bg white = ("images/bgs/bg white.jpg")
-
+image bg temple = ("images/bgs/bg testing.jpg")
 
 
 #other images
