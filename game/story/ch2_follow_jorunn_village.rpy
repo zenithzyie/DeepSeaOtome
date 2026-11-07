@@ -88,7 +88,7 @@ label ch2_jorunn_village:
     ny "So this is what Jorunn's village looks like! I've never seen so many mermaids in one place before."
 
     if looked_through:
-        "The structures on them remind me of treehouses. That must be where the mermaids live."
+        "The structures on the plant stalks remind me of treehouses. That must be where the mermaids live."
     else:
         "Large plant stalks cover the entire area. I wonder if they're protecting us from the storm?"
         "The structures on the plant stalks remind me of treehouses. That must be where the mermaids live."
@@ -268,10 +268,10 @@ label failedconvincemoss:
     #AFTER SUCCESSFUL CONVO (FINALLY)
 label succeedconvincemoss:
     moss neutral "Whatever. Just don't cause any trouble."
-    show jorunn happy with dissolve
+    show jorunn smile with dissolve
     j "Yep! Thanks, Mossy!"
     ny happy "I can't believe that worked."
-    show jorunn happy at jorunn_center with move
+    show jorunn smile at deadcenter with move
     "Following Jorunn's lead, we swim further into the village."
 
     # picked Jor's suggestion (Trader)
@@ -338,10 +338,11 @@ label jorshouse:
 
     "A younger mermaid swims up to us from the inside. She looks relieved to see Jorunn."
 
-    show jorunn at jorunn_right with move
-    show unna happy at unna_left with dissolve
+    $ speaking_char = "all"
 
-    $ speaking_char = "Unna"
+    show jorunn at jorunn_right
+    show unna happy at unna_left
+    with dissolve
 
     u "You're back!"
 
@@ -357,13 +358,13 @@ label jorshouse:
     j "Aw, come on, as if a little current like that could stop me."
 
     show unna shocked
-    unna "And - oh, hello! Who's this with you?"
+    unna "And- oh, hello! Who's this with you?"
 
     show jorunn neutral
 
     j "This is [y]. Found her all caught up in the storm outside. She'll be staying the night 'til it passes over."
 
-    y happy "It's nice to meet you - Unna, is it?"
+    y happy "It's nice to meet you. Unna, is it?"
 
     show unna happy
     unna "Yeah, you got it! I haven't seen clothes like yours around here before. The storm must have carried you a long way, huh?"
@@ -384,7 +385,6 @@ label jorshouse:
     parvy "...Hi, Jor."
     show unna happy
     show jorunn happy
-    with dissolve
 
     j "There she is!"
 
@@ -465,7 +465,7 @@ label jorshouse:
     show parvy at parvy_center
     with dissolve
 
-    ny mermaid neutral "I follow the family upwards towards a platform on top of the homes."
+    ny mermaid neutral "I follow the family upwards to a platform on top of the homes."
 
     y "Is there anything I can help with?"
 
@@ -880,7 +880,8 @@ label jorshouse:
 
     $ speaking_char = "None"
     #MEAL END
-#    hide text
+
+    show jorunn smile
     ny neutral "I take a bite of the food."
 
     parvy "How is it? Do you like it?"
@@ -1000,8 +1001,6 @@ label jorshouse:
 
     "I hand the photograph to them."
 
-#    $ speaking_char = "None"
-
     if not renpy.seen_image("cg_jorunnfamily"):
         scene cg_jorunnfamily with dissolve:
             fit "contain"
@@ -1010,19 +1009,16 @@ label jorshouse:
         scene cg_jorunnfamily with dissolve:
             fit "contain"
 
-#    show parvy happy with vpunch
+    $ config.side_image_tag = "None"
 
     parvy "That's...that's so cool!"
 
-    parvy "Unna, look it's us! We're on a little square!"
+    parvy "Unna, look, it's us! We're on a little square!"
 
-#    show unna happy
     unna "Wow! How did you do that? Is it a magic item?"
 
-#veryhappy
     y "Haha...something like that."
 
-#happy
     y "The 'little square' is called a photograph. It's for you! Please keep it."
 
     unna "Thank you! We'll take good care of it."
@@ -1039,16 +1035,17 @@ label jorshouse:
         pos (0.5, 1.64) zoom 0.34
 
     $ speaking_char = "all"
+    $ config.side_image_tag = "june"
     show jorunn smile at jorunn_right
     show unna happy at unna_left
     show parvy happy at parvy_center
     with dissolve
 
-    j "...It is, isn't it? Don't forget to thank [y] now."
+    j mermaid happy "...It is, isn't it? Don't forget to thank [y] now."
 
     parvy "Thank you, [y]!"
 
-    ny mermaid happy "Parvy's eyes are shining. She looks like she has a lot more questions to ask."
+    "Parvy's eyes are shining. She looks like she has a lot more questions to ask."
 
     j "Well, it's getting late, isn't it? Why don't we head inside? You must be exhausted, [y]."
 
@@ -1127,8 +1124,10 @@ label jorshouse:
             y happy "That's true. Thank you, Jorunn."
 
         "\"Thank you.\"":
-            y "I appreciate you letting me stay here."
+            y happy "I appreciate you letting me stay here."
             pass
+
+    show jorunn smile with dissolve
 
     j "Course! Least I can do for my partner in crime."
 
@@ -1143,7 +1142,7 @@ label jorshouse:
 
     #CHOICE
     menu:
-        y "What should I do?"
+        y neutral "What should I do?"
 
         "Go to sleep.":
             pass
@@ -1172,8 +1171,8 @@ label jorshouse:
                         xpos 470
                         zoom 2
                     with dissolve
-                    y "A bracelet?"
-                    "Come to think of it, Jorunn and his family were all wearing bracelets. I wonder why this one is hidden away?"
+                    y shocked "A bracelet?"
+                    ny neutral "Come to think of it, Jorunn and his family were all wearing bracelets. I wonder why this one is hidden away?"
                     y nervous "I'd better put this back..."
                     hide black
                     hide bracelet
@@ -1211,7 +1210,7 @@ label jorshouse:
             "But what?"
         "Back.":
             $ pickedback = True
-            "I need to go back...there's someone waiting for me."
+            "I need to go back. There's someone waiting for me."
             "But who?"
 
     "..."
@@ -1252,7 +1251,7 @@ label jorshouse:
     y neutral "Oh, was I? Sorry. I think I was having a strange dream."
 
     show jorunn neutral with dissolve
-    j "Well, with everything that's happening it'd be weirder if they were normal."
+    j "Well, with everything that's happening, it'd be weirder if they were normal."
 
     ny nervous "...Maybe the stress is getting to me."
 
@@ -1260,11 +1259,13 @@ label jorshouse:
 
     y neutral "I am."
 
-    "Right. It's time to head ashore. I hope Prashadi keeps their word."
+    "Right. No use dwelling on that. It's time to head ashore."
+
+    ny nervous "I hope Prashadi keeps their word."
 
     j "We need to swim quietly so we don't wake up my sisters. Unna's a little prickly in the morning, if you can believe it."
 
-    y "Do your siblings know we're leaving?"
+    y neutral "Do your siblings know we're leaving?"
 
     j "They know, yeah. I'm usually up this early when I head out, so this is nothing new."
 
@@ -1409,7 +1410,7 @@ label jorshouse:
 
     y happy "Let's check the market, then! I know lots of people go through that area."
 
-    "If we can find something there, then maybe we wouldn't have to head to the eerier market underground."
+    "If we can find something there, then maybe we won't have to head to the eerie market underground."
 
     j "Let's get going then. We aren't far from the city, yeah?"
 
@@ -1428,7 +1429,7 @@ label jorshouse:
     j "Well...there's a first time for everything, right? Don't worry, I'll get the hang of it soon enough."
 
     menu:
-        "Offer to help.":
+        "Offer a hand.":
             y neutral "Here, take my hand. I'll help keep you balanced."
             show jorunn teasing with dissolve
             if takehand:
@@ -1463,7 +1464,7 @@ label jorshouse:
 
     "It's not just Jorunn who's a mermaid. I can't forget that my human body right now is just an illusion too."
 
-    "If we ran into Hunter or Grandfather, I'm still not sure what I would do."
+    "If we run into Hunter or Grandfather, I'm still not sure what I would do."
 
     stop ambience fadeout 1.0
     stop ambience2 fadeout 1.0

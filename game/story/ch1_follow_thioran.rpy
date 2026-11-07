@@ -211,7 +211,7 @@ label ch1_followthioran:
     show cetus neutral at cetus_center:
         xzoom -1
     with dissolve
-    "A mermaid is waiting on the throne at the end of the room."
+    "A merman is waiting on the throne at the end of the room."
     $ speaking_char = "all"
     show cetus neutral at cetus_right:
         xzoom -1
@@ -280,13 +280,16 @@ label ch1_followthioran:
             #(+1 thio)
             $ prince_points += 1
             "I glance back over at Prince Thioran. He gives me the slightest of nods."
-            show thioran smile with dissolve
+            show thioran smile
             p "It's alright."
             "Well, if the prince says it's fine..."
-            show thioran frown with dissolve
+            show thioran neutral
+
+    $ speaking_char = "Cetus"
 
     "I brace myself as Cetus reaches for me, but his hands are clinical as they brush over my fins."
     c "What an interesting little thing."
+    show thioran frown
     p "What do you see, Uncle?"
     c "Where did you find her?"
     p "...By the outskirts. She swam up to me when the storm began."

@@ -46,7 +46,7 @@ label ch1_followjorunn:
     show jorunn hesitant with screenShake
     "It feels like the sea storm is picking up even more!"
     uj "First thing's first, we'd better get out of here."
-    "He places me on his shoulder under all his hair. It's surprisingly well covered."
+    "He places me on his shoulder under all his hair. It's surprisingly well-covered."
     show jorunn smile with dissolve
     uj "Hang tight, okay? Once we get to the forest, we'll be safe from the worst of it."
     y "Blub...!"
@@ -74,9 +74,9 @@ label ch1_followjorunn:
             $ looked_through = True
             $ jorunn_points += 1
             "My curiosity wins over, and I swim forward to try to peer through his hair."
-            "As if realizing my intentions, he angles his shoulders to give me a better view."
-            "The foliage is thick here, tall plants towering over the both of us like massive trees."
-            "With the storm muffled by the cover of the kelp forest, the swim almost feels...{w} peaceful."
+            "As if realizing my intention, he angles his shoulders to give me a better view."
+            "The foliage is thick here. Tall plants tower over the both of us like massive trees."
+            "With the storm muffled by the cover of the kelp forest, the swim almost feels...{w}peaceful."
             show jorunn smile with dissolve
             uj "It's pretty out here, don't you think?"
             y "Blub!"
@@ -87,7 +87,7 @@ label ch1_followjorunn:
         "Settle back.":
             "My exhaustion wins over and I lean back against the crook of his neck, desperate for a minute of rest."
             "It's surprisingly comfortable here."
-            "If it bothers the merman he doesn't say anything about it."
+            "If it bothers the merman, he doesn't say anything about it."
             "..."
 
     show jorunn happy with dissolve
@@ -113,7 +113,7 @@ label ch1_followjorunn:
     j "I hope I'm not just talking to myself right now."
     show jorunn neutral with dissolve
     y "Blub!!!"
-    $ speaking_char = "None"
+#    $ speaking_char = "None"
     "Even so, he keeps swimming, content to keep me in his hair for the time being."
 
 #SCENE CHANGE? - Kelp Forest
@@ -168,7 +168,7 @@ label ch1_followjorunn:
     $ config.side_image_tag = "june"
     ny neutral fish "Are those...stars above us?"
 
-    show jorunn happy at jorunn_center with dissolve
+    show jorunn happy at center with dissolve
     j "Miss Prash! Are you in here?"
     "Sure enough, what looks to be the night sky is shining above us, illuminating the entire cavern in a gentle glow."
     "The sky? How is this even possible? We definitely swam deeper to get here."

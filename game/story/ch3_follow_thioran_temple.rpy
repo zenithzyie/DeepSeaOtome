@@ -14,7 +14,7 @@ label ch3_office_temple:
     show cetus neutral at cetus_center:
         ypos 60
     with dissolve
-
+    $ config.side_image_tag = "june"
     c mermaid neutral "There's a temple located a short distance away from the city. You can start your search there."
 
     c "Take my nephew with you. He will know the way."
@@ -169,22 +169,18 @@ label ch3_office_temple:
 
     #SCENE CHANGE - TEMPLE INTERIOR
 
-#    scene bg temple:
-#        fit "contain"
-#    with dissolve
-
-    scene bg testing:
+    scene bg temple day:
         align (0.5, 1.0)
         pos (0.5, 1.44)
         zoom 0.34
     with dissolve
 
     window auto hide
-    show bg testing:
+    show bg temple day:
         linear 6 pos (0.5, 1.0) zoom 0.34
     with Pause(6.10)
 
-    show bg testing:
+    show bg temple day:
         pos (0.5, 1.0) zoom 0.34
 
     window auto show
@@ -195,21 +191,23 @@ label ch3_office_temple:
 
     "I wish I could take a picture, but I’d better not take my camera out in front of the prince."
 
-    scene bg testing:
-        align (0.5, 1.0)
-        pos (0.5, 1.0)
-        zoom 0.34
-    with dissolve
+#go up
 
-    window auto hide
-    show bg testing:
-        linear 3 pos (0.5, 1.46) zoom 0.34
-    with Pause(3.10)
+#    scene bg testing:
+#        align (0.5, 1.0)
+#        pos (0.5, 1.0)
+#        zoom 0.34
+#    with dissolve
 
-    show bg testing:
-        pos (0.5, 1.46) zoom 0.34
+#    window auto hide
+#    show bg testing:
+#        linear 3 pos (0.5, 1.46) zoom 0.34
+#    with Pause(3.10)
 
-    window auto show
+#    show bg testing:
+#        pos (0.5, 1.46) zoom 0.34
+
+#    window auto show
 
     ny mermaid sad "A strange sort of sadness settles over me. {w=0.2}This place must have been rather important once."
 
@@ -223,7 +221,7 @@ label ch3_office_temple:
     "Let's see... Cetus did tell me the relic could be anything."
 
 label statuepuzzlestart:
-    show thioran neutral
+    show thioran neutral at thioran_center
     menu:
         ny neutral "[ lookaroundtemple ]"
     #After the first choice "Where should I look next?"
@@ -545,11 +543,17 @@ label statuepuzzlefinished:
     "Prince Thioran lets out a long sigh."
 
     p "We will bring this to Lord Cetus immediately."
+
     p "Whether this relic is related to the siren or not, it will be safest in his hands."
-    y happy "Yes! Let’s do that."
-    "whew"
-    "He moves to exit the temple. I follow, but can’t help but pause a moment and turn to admire the interior one last time."
-    "I hope this place will have more visitors again in time."
+
+    y veryhappy "Yes! Let’s do that."
+
+    ny happy "And then I can fulfill my end of the deal!"
+
+    ny neutral "As we head out, I can’t help but admire the temple one more time."
+
+    "I hope this place will have more visitors again someday."
+
 
     scene bg sea:
         fit "contain"

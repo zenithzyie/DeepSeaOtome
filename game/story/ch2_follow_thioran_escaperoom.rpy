@@ -105,26 +105,21 @@ label ch2_castle_escaperoom:
                         ny shocked "Wow, I look so different!"
                         "The new clothes I'm wearing are quite beautiful, but I do miss my coat."
                         ny flustered "Without it, I feel a little exposed..."
-                        camera: #zoom out mirror
-                            subpixel True
-                            pos (-800,-550) zoom 2.5 zoom 2.5
-                            linear 0.88 pos (0, 0) zoom 1.0
-                        with Pause(0.88)
-                        camera:
-                            pos (0, 0) zoom 1.0
-                        jump searchroom
+                        $ checkedmirror = True
 
                     if antimermaid > promermaid:
                         ny shocked "I...hardly recognize myself."
                         ny sad "I doubt Hunter or Grandfather would either."
-                        camera: #zoom out mirror
-                            subpixel True
-                            pos (-800,-550) zoom 2.5 zoom 2.5
-                            linear 0.88 pos (0, 0) zoom 1.0
-                        with Pause(0.88)
-                        camera:
-                            pos (0, 0) zoom 1.0
-                        jump searchroom
+                        $ checkedmirror = True
+
+                    camera: #zoom out mirror
+                        subpixel True
+                        pos (-800,-550) zoom 2.5 zoom 2.5
+                        linear 0.88 pos (0, 0) zoom 1.0
+                    with Pause(0.88)
+                    camera:
+                        pos (0, 0) zoom 1.0
+                    jump searchroom
 
                 "Check the dresser.":
                     show bg palace guestroom: #zoom in dresser
@@ -258,7 +253,7 @@ label ch2_castle_escaperoom:
                     play sound "audio/sfx_underwaterCoinJingle.ogg" volume 0.7
                     ny happy "I jingle the coinpurse in hopes of getting his attention."
                     guard "So desperate as to resort to bribery?"
-                    guard "Try that again and your new room might become the castle dungeons."
+                    guard "Try that again and your new room might be in the castle dungeons."
                     y flustered "S-sorry to bother you!" with vpunch
                     "I swim away from the door."
                     ny sad "That didn't go as well as I'd hoped."
@@ -321,7 +316,7 @@ label escapedroom_tohallway:
     "..."
     "..."
     ny nervous "No response."
-    "There's no guarantee he'll actually be here, but let's give it a shot."
+    "There's no guarantee he'll actually be here, but I'll give it a shot."
     "Taking a deep breath, I open the door."
 
 label cetus_office:
@@ -337,6 +332,7 @@ label cetus_office:
     show cetus neutral at cetus_center:
         ypos 60
     with dissolve
+    $ config.side_image_tag = "june"
     y mermaid shocked "Lord Cetus?"
     "Cetus is here! It looks like he's busy writing something at his desk."
     c "Close the door behind you. It can get rather noisy out there."
@@ -364,7 +360,7 @@ label cetus_office:
     camera:
         xpos -192 ypos -60 zoom 1.30
 
-    show cetus neutral with dissolve
+    show cetus neutral
     c "Now then, how did you make it past the guard?"
 
     menu cetus_ask:
@@ -502,13 +498,6 @@ label cetus_office:
     menu changehismind:
         set menuset
         ny frustrated "What can I say?"
-        "\"I could go out and help you hunt the siren!\"":
-            y neutral "I've seen her lair, after all."
-            y happy "If we work together, I'm sure we'll have a better chance!"
-            show cetus neutral with dissolve
-            c "If nothing else, your sheer recklessness should be applauded."
-            pass
-
         "\"I could bring you back things from the surface.\"":
             c "I have no interest in your human toys."
             c "And even if I did, why should I believe that you'd keep your word?"
@@ -516,6 +505,13 @@ label cetus_office:
             show cetus neutral with dissolve
             c "Try again."
             jump changehismind
+
+        "\"I could go out and help you hunt the siren!\"":
+            y neutral "I've seen her lair, after all."
+            y happy "If we work together, I'm sure we'll have a better chance!"
+            show cetus neutral with dissolve
+            c "If nothing else, your sheer recklessness should be applauded."
+            pass
 
         "Also, just consider: Please!!!":
             y shocked "Lord Cetus, please reconsider! You'd have my gratitude for life."

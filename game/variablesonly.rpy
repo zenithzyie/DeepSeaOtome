@@ -5,6 +5,7 @@ default seastorm = False
 default promermaid = 0
 default antimermaid = 0
 default knocking = 0
+default checkedmirror = False
 default merjune = False
 default hairpin = False
 default coinpurse = False

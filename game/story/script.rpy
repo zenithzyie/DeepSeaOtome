@@ -123,7 +123,7 @@ label chapter1:
     show camera_human at atcamera:
         zoom 0.18
     with dissolve
-    play sound "audio/sfx_bagRustle.ogg" volume 0.6
+    play sound "audio/sfx_bagrustle.ogg"
     "As soon as I exit the train car, I take my camera out of my purse."
     y veryhappy "This is a great place for a picture!"
     hide black
@@ -154,7 +154,7 @@ label chapter1:
             show photo_aquantis2 at atphoto
             with dissolve
             y shocked "The buildings are so different from back home."
-            y happy "I'm not Inland anymore, that much is clear."
+            y happy "I'm not Inland anymore, that's for sure."
 
             hide photo_aquantis2 with dissolve
 
@@ -182,7 +182,7 @@ label chapter1:
     ny happy "There's more people here. And more to look at, as well."
     menu:
         "My eyes are drawn to..."
-        "The newsboard":
+        "The newsboard.":
             $ seastorm = True
             "There's a board filled with notices and posters here."
             show black:
@@ -206,7 +206,7 @@ label chapter1:
             ny neutral "The man walks off, and I browse over a few more posters before turning away."
 
 
-        "Children playing in the street":
+        "Children playing in the street.":
             $ childrenplaying = True
             "The children are playing some kind of game."
             energetickid "I want to be the mermaid hunter this time!"
@@ -215,7 +215,7 @@ label chapter1:
             energetickid "I don't wanna be no stinkin' fish! I'ma be a hunter!"
             ny neutral "I wonder if I ever played like that as a kid here."
 
-        "The paperboy":
+        "The paperboy.":
             $ newspaper = True
             paperboy "Extra, extra! Read all about it!"
             "I purchase a copy of the weekly news."
@@ -406,7 +406,7 @@ label seasaltalley:
         ny neutral "It looks like the alleyway ends here."
 
     if kidsinfo and fishmongerinfo:
-        "Let's see... The fishmonger gave me a code, and the kids mentioned something about knocking on the wall."
+        "Let's see...The fishmonger gave me a code, and the kids mentioned something about knocking on the wall."
         "Maybe I can try knocking the code on the wall?"
 
         jump knocking
@@ -441,7 +441,7 @@ label seasaltalley:
                 menu:
                     "Say it louder.":
                         $ saiditlouder = True
-                        y shocked "Five, three, four- please open the door!!!" with screenShake
+                        y shocked "Five, three, four! Please open the door!!!" with screenShake
                         ny neutral "There is no response at first, but..."
                         person "Inlanders..."
                         $ inlanders.grant()
@@ -473,7 +473,7 @@ label knocking:
         stop ambience fadeout 5.0
         #should we stop the music here/play something else?
         ny neutral "Well, this isn't how I was expecting my day to go."
-        "...Here goes nothing!"
+        ny shocked "...Here goes nothing!"
 
     $ config.side_image_tag = "june"
 
@@ -483,7 +483,7 @@ label knocking:
         jump knockknock
 
     menu knockknock:
-        "What was the code...?"
+        ny neutral "What was the code...?"
         "3":
             ny frustrated "No, that doesn't seem right..."
             ny neutral "Let me try again."
@@ -550,10 +550,10 @@ label afterknocking:
     $ config.side_image_tag = "None"
 
     play sound "audio/sfx_elevatorDoor.ogg"
-    ny nervous "A rattling door slides closed the moment I enter."
+    "A rattling door slides shut the moment I enter."
     "It must be an ancient elevator, rusted and old."
     #SFX -  Elevator
-    #play sound "audio/sfx_elevator2.wav" volume 0.1
+    play sound "audio/sfx_elevator2.wav" volume 0.1
     #sounds off
     "The rickety elevator descends down for a while."
     "..."
@@ -597,7 +597,7 @@ label afterknocking:
         fit "contain"
     $ config.side_image_tag = "june"
     ny nervous "It takes a few seconds for my eyes to adjust to the dim lighting as I step out of the elevator."
-    ny shocked "A strange new world greets me.  Creatures I've never seen before are lined up in tanks or hung out on display."
+    ny shocked "A strange new world greets me. Creatures I've never seen before are lined up in tanks or hung out on display."
     "Even the people here are mysterious, their features obscured by masks or dark clothing. No one seems keen on being recognized."
     "What is this place?"
     "Why did Grandfather's address lead me here? Was I given the wrong directions?"
@@ -630,7 +630,7 @@ label afterknocking:
 #    window auto show
 
     uhunter shocked "Careful where you point that thing. I wouldn't take your camera out here 'less you want to leave in a barrel."
-    "I freeze as a stranger's hand reaches over to cover my own."
+    "I freeze as a stranger's hand reaches to cover my own."
     uhunter "Thought I saw a familiar face in the crowd. Didn't know it was you, [y] Finch."
     ny shocked "How does he know my name?" with vpunch
     "I quickly yank my hand away."
@@ -658,7 +658,7 @@ label afterknocking:
 
     show hunter flustered
     with dissolve
-    h "Ha...you're really going to make me say it then?"
+    h "Ha...you're really going to make me say it, then?"
     h "..."
     h "It's Hammy."
     h "We used to play together as kids."
@@ -672,8 +672,8 @@ label afterknocking:
     menu:
         "Tease him.":
             $ hunter_points += 1
-            show hunter nervous with dissolve
             y "Well, Hammy, it's hard to forget a nickname like that!"
+            show hunter nervous with dissolve
             h "Please, really, just Hunter is fine."
             y veryhappy "But your face is so funny when I say it!"
             show hunter flustered with dissolve
@@ -749,7 +749,7 @@ label afterknocking:
     with fade
     "There is a pale face behind the glass."
     "The top half of her body looks human, but her lower half ends in a tail."
-    "A woman... {w}no - a creature - that is equal parts human and fish."
+    "A woman...{w=0.2}no. A creature...that is equal parts human and fish."
 
     $ config.side_image_tag = "june"
 
@@ -757,7 +757,7 @@ label afterknocking:
 
     $ config.side_image_tag = "None"
 
-    "She is mouthing something and banging urgently on the glass."
+    "She is mouthing something, and banging urgently on the glass."
     "Her eyes seem to lock onto mine for a moment."
     "Is she asking for my help?"
     "The crowd parts, and I'm able to see the rest of the stand."
@@ -900,7 +900,7 @@ label afterknocking:
     show hunter happy with dissolve
     h  "Don't keel over just yet."
     y happy "I wouldn't dream of it."
-    "We're at the portside now; the edge of the country. The ocean looks so vast and endless."
+    "We're at the portside now - the edge of the country. The ocean looks so vast and endless."
     "Sailors are carrying supplies to and from the ships at the dock."
     y "Does Grandfather live on one of these?"
     show hunter neutral at farright with move
@@ -912,7 +912,7 @@ label afterknocking:
     ny nervous "All these years apart are finally coming to an end."
     "Perhaps my parents estranged us over a misunderstanding, and it will be a simple, happy reunion with no trouble at all."
     ny frustrated "I want to hear his side of it, regardless."
-    ny neutral "We cross onto Grandfather's ship and approach the closed doors of the Captain's Quarters."
+    ny neutral "We cross onto Grandfather's ship and approach the closed doors of the captain's quarters."
     play sound "audio/sfx_shipDoorKnock.ogg"
     "Hunter gives a few strong knocks with the back of his hand."
     "..."
@@ -961,7 +961,7 @@ label afterknocking:
     show grandpa neutral with dissolve
     g "And yer mother? Is she with ye?"
     y sad "I'm sorry, Grandfather. It's just me."
-    g "Oh, Marie..."
+    g "{size=*0.8}Oh, Marie..."
     "He lets out a wistful sigh."
     g "Can't be helped, I s'pose."
     g neutral "Come on in, then. Ye had a long journey, I'm sure."
@@ -1021,16 +1021,16 @@ label timeskip1:
     ny neutral "Well, besides the fish I was forced to buy the other day."
 
     show grandpa happy
-    g happy "Don't ye worry, little birdie. I know my way around the markets."
+    g happy "Don't ye worry, little birdie. I know my way 'round the markets."
 
     show hunter neutral with dissolve
     h "There any fish you got in mind?"
 
     y veryhappy "Whatever tastes good, I suppose."
 
-    g happy "Ye ain't really tasted fish till yer out at sea. There's all kinds."
+    g happy "Ye ain't really tasted fish 'til yer out at sea. There's all kinds."
 
-    g "O'course, some fish bite back. Ye got to watch out for the mermaids out there."
+    g "O'course, some fish bite back. Ye got to watch out fer the mermaids out there."
 
     show grandpa neutral with dissolve
     g "Worst is the sirens."
@@ -1053,7 +1053,7 @@ label timeskip1:
     show grandpa neutral with dissolve
     g "Aye, but never out too deep. The sea's a dangerous place for a wee lass."
     show grandpa happy with dissolve
-    g "Shame ye don't remember. I caught ye all kinds of colorful fish."
+    g "Shame ye don't remember. I caught ye all kinds o' colorful fish."
     "I shouldn't press too hard, but..."
     y "Mother was okay with that?"
     show grandpa shocked with dissolve
@@ -1139,23 +1139,13 @@ label timeskip1:
     h "Yep. But if they spot my little skiff, the show's over."
     play sound "audio/sfx_bagrustle.ogg"
     ny neutral "I take my camera out of my purse."
-#    show black:
-#        alpha 0.55
-#    show camera_human at atcamera:
-#        zoom 0.18
-#    with dissolve
     "I wonder if I'll be able to catch a picture of a mermaid?"
     ny happy "That should be more than enough to impress Grandfather."
-#    hide black
-#    hide camera_human
-#    show hunter happy
-#    with dissolve
+
     if not renpy.seen_image("cg_hunterboat"):
         scene cg_hunterboat:
             fit "contain"
             #pos (-36, -6) zoom 0.38
-
-
         camera:
             xpos 0 ypos 0 zoom 1.0
         with dissolve
@@ -1284,17 +1274,6 @@ label timeskip1:
     with dissolve
     "A haze clouds my thoughts and my legs start to move on their own."
 
-#    show bg_hunterboat_stormy:
-#        subpixel True
-#        ypos 1.0 zoom 1.0
-#        ease 1.00 ypos 1.13 zoom 1.25
-#    with Pause(1.10)
-#    show bg_hunterboat_stormy:
-#        ypos 1.13 zoom 1.25
-
-
-
-#    window auto hide
     show bg_hunterboat_stormy:
         subpixel True
         pos (0, 0) zoom 1.0
@@ -1302,17 +1281,12 @@ label timeskip1:
     with Pause(1.97)
     show bg_hunterboat_stormy:
         pos (-420, -144) zoom 1.33
-#    window auto show
-
-
-
 
     "I lean over the side of the boat, searching for the source of the singing, but all I can see are the churning waves below."
     h "[y], what are you doing?!"
     u "Come with me..."
     u "...to the depths below..."
     "The alluring voice seems like it's singing for my ears alone."
-    #show hunter shocked:
 
     show hunter shocked:
         subpixel True blur 3.0
@@ -1380,14 +1354,14 @@ label timeskip1:
     y "BLUB BLUB BLUB!!!"
     siren2 "Ahaha! Oh, you cute thing. That's no way to speak to a lady!"
     "No matter what I try to say, none of my words come out right."
-    "Was she the one that turned me into a fish?"
+    "Is she the one that turned me into a fish?"
     menu:
         "Stay very, very still.":
             $ cetus_points += 1
             $ prince_points -= 1
             "My body freezes up with fear."
             "I don't want to risk angering her."
-            "Best to stay still and hope for the best..."
+            "I'd better stay still and hope for the best..."
 
         "Get her!":
             $ prince_points += 1
@@ -1397,7 +1371,7 @@ label timeskip1:
 
     scene bg skylla cave1:
         fit "contain"
-    #keep this at a 0.5 zoom until new bg
+
     show skylla happy
     show skylla happy:
         ypos 1050 zoom 1.5
@@ -1417,10 +1391,10 @@ label timeskip1:
     with Pause(0.40)
     show skylla happy:
         ypos 780 zoom 1.0
-    s "Now, where did I put that pestle?"
+    s "Now, how shall I prepare this..."
     hide skylla neutral with dissolve
     "I need to get out of here!"
-    "But no matter how hard I press my hands - well, fins - against the bubble, I can hardly push through."
+    "But no matter how hard I press my hands - well, fins - against the bubble, I can't push through."
     "I'm trapped. There's no doubt about it."
     "Am I cursed to stay like this...forever?"
     #stop music fadeout 2.0
@@ -1541,7 +1515,7 @@ label timeskip1:
 
     y "Blub blub!!"
 
-    "Her tentacles try to grab me, but I'm too small for them to catch."
+    "Her tentacles try to grab me, but I'm too small for them to catch." with vpunch
     s "Fine! Be like that!"
     show skylla angryteeth with dissolve
     play sound "audio/sfx_hum.ogg" volume 1.5 fadein 1.0
@@ -1598,7 +1572,7 @@ label timeskip1:
     novisualjor "Can't you just ask your servants to find you something else for dinner? I'm sure they have plenty of food to spare."
 
     "Oh? A 'prince'?"
-    "Curiosity piqued, I push a bit further through the foliage to get a better look."
+    "I push a bit further through the foliage to get a better look."
 
     hide kelp with dissolve
 
@@ -1688,7 +1662,7 @@ label ch1_badend1:
     scene black with vpunch
     scene black with dissolve
     $ badend1.grant()
-    show text "{i}BAD END 1{/i}{w}":
+    show text "{i}BAD END{/i}{w}":
         align (0.5,0.5)
     with dissolve
     pause

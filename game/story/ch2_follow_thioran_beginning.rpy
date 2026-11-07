@@ -40,7 +40,7 @@ label ch2_followthio:
         xzoom -1
     show thioran shocked at thioran_left
     with dissolve
-
+    $ config.side_image_tag = "june"
     $ followprince.grant()
 
     c mermaid shocked "So it would seem."
@@ -81,6 +81,7 @@ label ch2_followthio:
 
     y "Well..."
 
+    $ config.side_image_tag = "None"
     show cg_skyllahands:
         fit "contain"
     show black:
@@ -92,6 +93,8 @@ label ch2_followthio:
     hide cg_skyllahands
     hide black
     with dissolve
+
+    $ config.side_image_tag = "june"
 
     ny nervous "I'd better keep that part to myself. I don't know what they'll do if they find out what I really am."
 
@@ -446,7 +449,7 @@ label ch2_followthio:
     y "I'm...not drowning."
     "What was with that dream?"
     if pickedsomething:
-        "I can't shake the feeling that I was trying to do something important. It all seemed way too real."
+        "I can't shake the feeling that I was trying to do something important. It felt far too real."
     if pickedsomeone:
         "I can't shake the feeling that I was with someone important. It felt far too real."
 
@@ -488,7 +491,7 @@ label ch2_followthio:
 
     guard "For your own safety, please do not wander off."
 
-    y neutral "I need to speak with Cetus- er, Sir Cetus. Have you seen him?"
+    y neutral "I need to speak with Cetus-{w=0.2} er, Sir Cetus. Have you seen him?"
 
     guard "{i}Lord{/i} Cetus is in his study, and he's not to be disturbed."
 

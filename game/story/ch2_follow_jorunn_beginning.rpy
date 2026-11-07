@@ -93,7 +93,7 @@ label ch2_follow_jorunn:
 
     "It seems that Prashadi is someone who exists outside of the gender we see."
 
-    y happy "So that's how it is...Thank you - both of you - for helping me out."
+    y happy "So that's how it is...Thank you, both of you, for helping me out."
 
     y "My name is [y]. As you said, I'm a human."
 
@@ -112,7 +112,7 @@ label ch2_follow_jorunn:
         "I'm glad he doesn't seem to mind that I'm human."
     #Anti mermaid:
     elif antimermaid > promermaid:
-        y "Very long."
+        y neutral "Very long."
         "He's still as talkative as ever."
         "I hope he'll remain friendly."
 
@@ -122,7 +122,7 @@ label ch2_follow_jorunn:
 
     j "A siren?"
 
-    Pr "How curious...How curious indeed. Do you remember anything else about this siren?"
+    Pr "How curious...how curious, indeed. Do you remember anything else about this siren?"
 
     show cg_skyllahands:
         fit "contain"
@@ -130,22 +130,26 @@ label ch2_follow_jorunn:
         alpha 0.5
     with dissolve
 
+    $ config.side_image_tag = "None"
+
     "I explain everything in clear detail, right up to the point where Jorunn saved me from the storm."
 
     hide cg_skyllahands
     hide black
     with dissolve
 
-    y "She called herself Skylla. Is that anyone you might know?"
+    $ config.side_image_tag = "june"
+
+    y mermaid nervous "She called herself Skylla. Is that anyone you might know?"
 
     Pr "I knew of a 'Skylla', but that was some time ago. And she was certainly no siren."
-    show jorunn hesitant with dissolve
+    show jorunn hesitant
     j "Do you think she could be the same mermaid, Miss Prash?"
 
     Pr "Hmm..."
 
     Pr "Whoever she is, she's certainly done a number on our human friend."
-    show jorunn neutral with dissolve
+    show jorunn neutral
 
     y "Prashadi, is it possible for you to turn me back into a human?"
 
@@ -182,7 +186,7 @@ label ch2_follow_jorunn:
         "Just how long have these storms been going on for?"
 
     show jorunn neutral
-    j "I know you're trying to look out for us, but I don't think whatever she's planning to do with [y] will stop with the curse."
+    j "I know you're trying to look out for us, but I don't think whatever she's planning to do with [y] will stop at the curse."
 
     j "If we let things be, it'll be trouble for all of us."
 
@@ -200,7 +204,7 @@ label ch2_follow_jorunn:
 
     Pr "..."
 
-    ny frustrated "They're just like grandfather...stubborness and all."
+    ny frustrated "They're just like Grandfather...stubbornness and all."
 
     j "Prashadi, if you really won't help us, then we'll just have to figure it out ourselves."
 
@@ -208,7 +212,7 @@ label ch2_follow_jorunn:
 
     j "You can't stop us from doing that now, can you?"
 
-    show prashadi shocked with dissolve
+    show prashadi shocked
 
     Pr "Jorunn. Don't be foolish."
 
@@ -242,7 +246,7 @@ label ch2_follow_jorunn:
     Pr "But I will not be responsible for your deaths, you hear?"
 
     show jorunn happy with dissolve
-    j "Course not. I'm not planning on dying anytime soon."
+    j "'Course not. I'm not planning on dying anytime soon."
 
     y happy "Thank you, Prashadi!"
 
@@ -354,25 +358,27 @@ label ch2_follow_jorunn:
     menu:
         "\"Thank you for agreeing to help.\"":
             y neutral "I know it must be a lot to go up on land like this."
-            j "Course! We'll make the most out of it, yeah?"
+            j "'Course! We'll make the most out of it, yeah?"
             "He doesn't seem nervous at all."
             ny happy "I find myself smiling back at him. His cheer is infectious."
 
         "\"But are you sure you're okay with going up on land?\"":
             $ jorunn_points += 1
-            j "Course! Said we'd figure this out together, didn't I?"
+            j "'Course! Said we'd figure this out together, didn't I?"
             y neutral "Still, we've only just met. You're taking a big risk by going up there."
-            j "Well, guess I am, aren't I? If you treat me to a meal I'll consider us even, hehe."
+            j "Well, guess I am, aren't I? If you treat me to a meal, I'll consider us even, hehe."
             y happy "I think I can work with that."
             "He doesn't look nervous at all. It seems I was worried for nothing."
 
     show jorunn neutral with dissolve
     j neutral "So, how will the illusion work? Are you going to cast the spell on us now?"
 
-    show prashadi neutral with dissolve
+    show prashadi neutral
     Pr "...It has been a very long time since I've last done this."
 
-    "A gentle coolness passes over me as Prashadi casts their spell."
+    play sound "audio/sfx_prashadiMagicCast.ogg" volume 1.0
+
+    "Once more, a gentle coolness passes over me as Prashadi casts their spell."
 
     Pr "When morning comes, swim up to the shore. You'll find yourself able to walk without much trouble at all."
 

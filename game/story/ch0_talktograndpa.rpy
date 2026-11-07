@@ -15,16 +15,16 @@ label grandpatalk:
     stop sound
     stop ambience
     stop ambience2
-    "I step through the door and enter the ship's quarters."
+    "I step through the door and enter the captain's quarters."
     show grandpa happy with dissolve
     g "Har har har...what a sight. Yer really grown up now, ain't ye, [y]?"
     show grandpa neutral with dissolve
     g "And I've missed everythin'."
-    y neutral "Not everything. We can make up for the lost time now, right?"
+    y happy "Not everything. We can make up for the lost time now, right?"
     g "Aye...Truth be told, I wasn't sure I'd ever see ye again."
     g "But now that yer here, pull up a chair and anchor in, little birdie."
     "I sit down at the table and Grandfather joins me."
-    "My gaze is quickly drawn to the largest picture on the wall."
+    ny neutral "My gaze is quickly drawn to the largest picture on the wall."
 
     show black:
         alpha 0.5
@@ -43,9 +43,9 @@ label grandpatalk:
 
     ny shocked "Is that Grandfather? He looks so young and happy."
     ny happy "That must be Grandmother and Mother next to him."
-    g "Yer so much like her. A fine young woman ye have grown into."
+    g "Yer so much like her. A fine young woman ye've grown into."
     y "Like Mother?"
-    g "Ye have Marie's eyes, aye, but yer a spittin' image of yer grandmother."
+    g "Ye have Marie's eyes, aye, but yer the spittin' image of yer grandmother."
 
     #zoom on grandma
 
@@ -70,13 +70,13 @@ label grandpatalk:
     g "...Later, little birdie. I'll tell ye later."
     g "How long are ye stayin' in Aquantis for?"
     play sound "audio/sfx_coffee.ogg" volume 0.5
-    y "Well... {w}I didn't give it much thought. I just wanted to come see you."
+    y "Well...{w=0.2}I didn't give it much thought. I just wanted to come see you."
     g "Aye? Then we have plenty of time."
     g "Here ye are, [y]."
     "He hands me one of the steaming mugs of coffee and sits back down."
-    y nervous "But Grandfather-"
+    y nervous "But Grandfather..."
     g "Ye will stay, won't ye? It'll be just like when ye was little."
-    y shocked "I... {w}Of course. If you'll have me?"
+    y shocked "I...{w=0.2}of course. If you'll have me?"
     show grandpa happy with dissolve
     g "There's always room for ye here."
 
