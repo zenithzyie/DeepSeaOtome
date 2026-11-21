@@ -102,6 +102,7 @@ transform atphoto:
 ## Thioran Sprite ####################################################
 ######################################################################
 define thioran_left = Position(xpos=0.28)
+define thioran_right = Position(xpos=0.73)
 define thioran_center = Position(xpos=0.45)
 ######################################################################
 #define expression_combos = dict(
@@ -283,6 +284,7 @@ layeredimage prashadi:
 ##Cetus Sprite #######################################################
 ######################################################################
 define cetus_right = Position(xpos=0.46)
+define cetus_left = Position(xpos=0.11)
 define cetus_center = Position(xpos=0.29)
 ######################################################################
 layeredimage cetus:
@@ -296,8 +298,9 @@ layeredimage cetus:
     group closedeyes:
         attribute closedeyes:
             "images/sprites/cetus/expressions/cetus_expressions_blink.png"
-    zoom 0.16
     ypos 60
+    zoom 0.16
+
     group eyes auto:
         attribute blinking default:
             "images/sprites/cetus/expressions/cetus_expressions_blink.png" at blink
