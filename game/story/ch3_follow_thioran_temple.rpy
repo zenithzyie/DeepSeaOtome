@@ -218,7 +218,7 @@ label ch3_office_temple:
 
     y neutral "Right."
 
-    "Let's see... Cetus did tell me the relic could be anything."
+    "Let's see...Cetus did tell me the relic could be anything."
 
 label statuepuzzlestart:
     show thioran neutral at thioran_center
@@ -240,7 +240,7 @@ label statuepuzzlestart:
                 if lookaroundtemplenumber >= 1:
                     $ lookaroundtemple = "Where should I look next?"
 
-                "Elaborate murals are all over the temple walls. It looks like they're telling some kind of story."
+                "Elaborate murals cover the temple walls. It looks like they're telling some kind of story."
                 y "I wonder what these could be about?"
                 p "Can you not tell? They're meant to depict the founding story of Maris Lumina."
                 "Maris Lumina? That's the name of the city isn't it? I remember Cetus mentioning it before."
@@ -358,8 +358,8 @@ label statuepuzzlestart:
                 p "Lumina's statue was built to be in the heart of the city. You won't find it here."
                 y "Oh...Is that so?"
                 "Come to think of it, I do remember seeing a statue in the city. It was much bigger than this though."
-                "I wonder why they didn't build them next to each other? Is it because only Lumina became the king?"
-                "...It's a bit sad to see that they're separated."
+                "I wonder why they weren't placed together. Is it because only Lumina became the king?"
+                "...It's a bit sad to see them separated."
                 #makes this only play once if player comes back to it
                 $ muralstatuedialogue = True
 
@@ -387,7 +387,8 @@ label statuepuzzlestart:
             if (keystone == False and mural == True and nokeystoneattempt2 == False):
                 if nokeystoneattempt1 == False:
                     "Maybe the relic is hidden somewhere on the statue?"
-                "Prince Thioran did say that Maris was struck through the chest. It'd make sense if the relic was hidden in her heart, right?"
+                "Prince Thioran did say that Maris was struck through the chest."
+                "It'd make sense if the relic was hidden in her heart, right?"
                 "I pat down the statue."
                 "There's no response from it, but..."
                 show thioran perturbed
@@ -606,7 +607,7 @@ label statuepuzzlefinished:
 
     p "{i}Skylla.{/i}"
 
-    show thioran frown
+    show thioran frown with dissolve
     p "To think she'd show herself so close to the city."
 
     y "What do we do?"
@@ -652,7 +653,7 @@ label statuepuzzlefinished:
 
     scene bg sea:
         fit "contain"
-    show thioran frown at thioran_center
+    show thioran frown at thioran_center with dissolve
 
     y mermaid shocked "Prince Thioran!"
 
@@ -693,7 +694,7 @@ label statuepuzzlefinished:
 
     "Prince Thioran finally breaks free."
 
-    show thioran shocked
+    show thioran shocked with dissolve
     p "You..."
 
     y "It worked! Come on, let's get out of here!"
@@ -706,9 +707,15 @@ label statuepuzzlefinished:
 
     #SCENE CHANGE - MARIS LUMINA
 
+    scene bg_marislumina day:
+        fit "contain"
+    show thioran frown at thioran_center
+    with fade
+    play music bgm_capital volume 0.8
+
     "Finally, the sounds of the storm fade away."
 
-    y "We made it!"
+    y mermaid "We made it!"
 
     p "..."
 
@@ -734,7 +741,7 @@ label statuepuzzlefinished:
 
     p "Take me through the back entrance."
 
-    y "What? But that way will take longer."
+    y "What? But won't that take longer?"
 
     p "Please."
 
@@ -768,12 +775,13 @@ label statuepuzzlefinished:
 
     c "What happened?"
 
-    p "The siren. She brought the storm to us."
+    p "The siren. She found us on our way back."
 
-    show cetus surprised
-    c "The siren?"
+    show cetus shocked with dissolve
+    c "{i}What?{/i} To come this close to the city...she's getting bolder."
 
-    c "No, never mind that. We will get you treated first."
+    show cetus neutral with dissolve
+    c "No, never mind that. We must get you treated first."
 
     "Cetus takes Prince Thioran from me."
 
@@ -798,7 +806,12 @@ label statuepuzzlefinished:
     "I hope he'll be alright."
 
     scene black with dissolve
-    "I feel oddly bereft without the prince's weight as I make my way over to Cetus's office."
+    if prince_points >=3:
+        "I feel the absence of the prince's warmth as I make my way over to Cetus's office."
+
+    else:
+        "I feel the absence of the prince's weight as I make my way over to Cetus's office."
+
 
     scene bg_cetusoffice1:
         fit "contain"
@@ -820,11 +833,11 @@ label statuepuzzlefinished:
 
     y mermaid neutral "Lord Cetus! How is he?"
 
-    c "It seems his wounds don't run as deep as they had first appeared."
-
-    c "He will be fine after some rest."
+    c "It seems luck was on his side today. He will be fine after some rest."
 
     y "Really? Oh thank goodness..."
+
+    "That rubble that landed on him was so heavy. I'm glad it wasn't worse."
 
     c "Now, I would hear of what happened."
 
@@ -836,7 +849,7 @@ label statuepuzzlefinished:
 
     y "Prince Thioran got caught under the rubble the siren summoned."
 
-    y "He got hurt because he was trying to protect me."
+    y "He was injured because he was trying to protect me."
 
     "Cetus lets out a long sigh."
 
@@ -846,14 +859,13 @@ label statuepuzzlefinished:
 
     y sad "..."
 
-    #If player picked wrong choice first for freeing thio:
+    #If player picked wrong choice first for freeing Thio:
     c "Still, I suppose I should be satisfied that the two of you came back alive."
+    c "The relic will have to wait until the storm has settled."
 
-    #If player picked right choice for freeing thio: (+cetus)
+    #If player picked right choice for freeing Thio: (+cetus)
     c "Still, you did well by bringing him back in one piece."
     c "Rest for now, [y] Finch. The relic can wait until the storm has settled."
-
-    c "The relic will have to wait until the storm has settled."
 
     y "Ah, wait! We did find something at the temple."
 
@@ -863,84 +875,143 @@ label statuepuzzlefinished:
 
     "Cetus turns the hairpin over in his hands, carefully examining it."
 
-    c "There's no mistaking the magic coming from it."
+    c "There's no mistaking the magic coming from this."
+
+    y shocked "...!"
 
     c "But to think that the temple's relic would take the form of a simple pen."
 
-    y "Yes, a-huh? A pen?"
+    y happy "Yes, a-"
 
-    c "A pen. Surely you have writing up on the surface as well?"
-    c "A pen. Surely you have such a thing up on the surface?"
+    y shocked "Huh? A pen?"
 
-    "Come to think of it, the 'hairpin' I used to escape my room yesterday was next to a letter...That must have been a pen as well."
+    c "A pen. Surely you're familiar?"
 
     y flustered "We have them! I just haven't seen an underwater pen before."
 
-    "Cetus takes out a scroll and unfurls it on his desk."
+    "Come to think of it, the 'hairpin' I used to escape my room yesterday was next to a letter...That must have been a pen as well."
 
-    c "Go on then. Why don't you give it a try?"
+    y shocked "If it's a relic, then...what does it do?"
+
+    c "A question for the ages."
+
+    "Cetus hands me the relic..."
+
+    "Then he takes out a scroll, unfurling it on his desk."
+
+    c "Why don't you give it a try?"
+
 
     menu:
+        "But..."
         "Wouldn't you rather handle it yourself?":
             #+cetus
-            c "It chose you, didn't it? Then the honor is yours."
+            $ cetus_points += 1;
+            c "The relic chose you, didn't it? The honor is yours."
             y "Well, if you're sure..."
             y "I haven't written like this before, but I'll do my best."
 
         "Is that safe?":
             #+thioran
-            y "The magic won't be dangerous, will it?"
+            $ prince_points +=1;
+            y "The magic won't hurt me, will it?"
             c "I suppose we're about to find out."
             y "..."
 
-    "It must use the sharp end to scratch into paper instead of using ink."
+    "The end is sharp, and doesn't seem to use ink. I'll just try scratching the paper, then...?"
 
-    "I move to start writing my name, but the pen seems to have a different idea. It glides a different way, as if it has a mind of its own."
+    "I start writing my name, but the pen glides as if it has a mind of its own, taking my hand with it."
 
-    "Right above the actual scroll, the pen begins to etch glowing lines into the water."
+    y "...!"
+
+    "An intricate web of glowing lines appear above the scroll."
 
     y "It's...drawing something."
 
-    "When the pen stops, the final image is floating in the water in front of me."
+    "When the pen finally stops, a completed drawing is floating in front of me."
 
-    c "It's the image of a scrollmaker's wheel. Likely the very one that created this scroll."
+    #show drawing 1
 
-    c "It seems this relic can draw an object's history."
+    c "A scrollmaker's wheel. Likely the very one that created this scroll."
 
-    y "That's incredible. It's almost like a photograph of the past!"
+    "So this is how mermaids make paper."
 
+    "I wonder..."
+
+    "I still have the other pen in my bag."
+
+    "..."
+
+    "Let's see..."
+
+    c "Fascinating."
+
+    #show drawing 2
+
+    "It's a...mermaid."
+
+    "She appears to be writing something."
+
+    "I wonder if she was the previous owner of the pen?"
+
+    if letter == True:
+        "She must have been the one who wrote that letter. I can't tell if Cetus recognizes her or not..."
+
+    c "This relic seems to draw an object's history."
+
+    y "It's a memory of the past, just like a photograph."
+    
     "I wonder how this relic came to be in the temple? It must have been hidden there for a reason."
 
     "..."
 
-    "But more importantly..."
+    "More importantly..."
 
     menu:
         "Now that you have this relic, can I go home?":
-            c "You haven't forgotten our deal already, have you? I will need more than this one."
-            "I thought so... Well, it was worth a shot!"
+            c "YForgotten our deal already, have you? It'll take more than one relic to stop the siren."
+            y "Right..."
+            "I thought as much...well, it was worth a shot!"
 
-        "Where should I look for the other relics?":
+        "Where should I look for the next relic?":
             #+cetus
-            "Patience dear juney june. We will get there when we get there"
-            "Didn't I say wait until the storm settles?"
-            "ok"
+            $ cetus_points += 1;
+            c "I can commend your enthusiasm, but there's no sense in having you swept away by the storm before it's settled."
+            y "...You're right."
+            "Can't he at least give me a hint?"
 
-    c "For now, you'll want to hold onto that."
+c "Hold onto it closely for now."
 
-    y "Are you sure? What if I lose it, or the magic goes kaboom?"
+y "But don't you need it?"
 
-    c "Don't worry. Relics have a way of finding their way back to their owners. The only thing you have to worry about is not cutting your hand on the pointy end."
+c "Eventually, yes. Until then, you may find it useful for locating other relics."
 
-    y "Oh I see. Ok! Yay!"
+y "..."
 
-    "Ok, go to bed now. We have things to discuss tomorrow."
+"Does this mean I've earned his trust? Or am I somehow still being tested?"
+
+"I hope I don't lose it somehow..."
+
+c "Relics have a way of finding their way back to their owners. Not even the siren herself could pry it from your hands."
+
+"Cetus must've read the look on my face."
+
+y "I see."
+
+c "Return to your room for the night. We shall continue this discussion after the storm has passed."
+
+y "Yes, I am rather tired. Good night, Lord Cetus."
 
 
+#SCENE CHANGE - BLACK SCREEN
+scene bg black with Dissolve(2.0)
 
+"It feels like a lot happened today..."
 
+"I found the pen relic, and it seems pretty useful, but Cetus still needs more."
 
+"With Prince Thioran injured, will I need to search for the next one by myself? I hope not."
 
+"For now, I can only wonder what tomorrow will bring."
 
-
-    jump endofdemo
+jump endofdemo

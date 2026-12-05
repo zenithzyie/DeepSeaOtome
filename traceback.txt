@@ -1,37 +1,59 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/story/script.rpy", line 68, in script call
+  File "game/story/script.rpy", line 65, in script call
     call chapter1 from _call_chapter1
-  File "game/story/script.rpy", line 1640, in script call
-    call ch1_followprince from _call_ch1_followprince
-  File "game/story/ch1_follow_prince.rpy", line 303, in script call
-    call ch2_followthio from _call_ch2_followthio
-  File "game/story/ch2_follow_thioran_beginning.rpy", line 504, in script call
+  File "game/story/ch2_follow_thioran_beginning.rpy", line 515, in script call
     call ch2_castle_escaperoom from _call_ch2_castle_escaperoom
-  File "game/story/ch2_follow_thioran_escaperoom.rpy", line 611, in script
-Exception: Could not find return label ('game/story/ch2_follow_thioran_escaperoom.rpy', 410653526, 444).
+  File "game/story/ch2_follow_thioran_escaperoom.rpy", line 608, in script call
+    call ch3_office_temple from _call_ch3_office_temple
+  File "game/story/ch3_follow_thioran_temple.rpy", line 774, in script
+    show cetus surprised
+  File "game/plugins/layered_image_mask_tips.rpy", line 159, in cutin_show
+    return OG_SHOW(name, at_list, layer, *args, **kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Image 'cetus' does not accept attributes 'surprised'.
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "game/story/script.rpy", line 68, in script call
+  File "game/story/script.rpy", line 65, in script call
     call chapter1 from _call_chapter1
-  File "game/story/script.rpy", line 1640, in script call
-    call ch1_followprince from _call_ch1_followprince
-  File "game/story/ch1_follow_prince.rpy", line 303, in script call
-    call ch2_followthio from _call_ch2_followthio
-  File "game/story/ch2_follow_thioran_beginning.rpy", line 504, in script call
+  File "game/story/ch2_follow_thioran_beginning.rpy", line 515, in script call
     call ch2_castle_escaperoom from _call_ch2_castle_escaperoom
-  File "game/story/ch2_follow_thioran_escaperoom.rpy", line 611, in script
-  File "renpy/ast.py", line 1710, in execute
-    next_node(renpy.game.context().lookup_return(pop=True))
-              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^ 
-  File "renpy/execution.py", line 812, in lookup_return
-    raise Exception("Could not find return label {!r}.".format(self.return_stack[-1]))
-Exception: Could not find return label ('game/story/ch2_follow_thioran_escaperoom.rpy', 410653526, 444).
+  File "game/story/ch2_follow_thioran_escaperoom.rpy", line 608, in script call
+    call ch3_office_temple from _call_ch3_office_temple
+  File "game/story/ch3_follow_thioran_temple.rpy", line 774, in script
+    show cetus surprised
+  File "renpy/ast.py", line 1401, in execute
+    show_imspec(self.imspec, atl=getattr(self, "atl", None))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/ast.py", line 754, in show_imspec
+    renpy.config.show(
+    ~~~~~~~~~~~~~~~~~^
+        name, at_list=at_list, layer=layer, what=expression, zorder=zorder, tag=tag, behind=behind, atl=atl
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "game/plugins/layered_image_mask_tips.rpy", line 159, in cutin_show
+    return OG_SHOW(name, at_list, layer, *args, **kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/displayexports.py", line 503, in show
+    if not base.find_target() and renpy.config.missing_show:
+           ~~~~~~~~~~~~~~~~^^                               
+  File "renpy/display/image.py", line 444, in find_target
+    self.target = target._duplicate(a)
+                  ~~~~~~~~~~~~~~~~~^^^
+  File "renpy/common/00layeredimage_ren.py", line 765, in _duplicate
+    args.extraneous()
+    ~~~~~~~~~~~~~~~^^
+  File "renpy/display/displayable.py", line 119, in extraneous
+    raise Exception(
+    ...<4 lines>...
+    )
+Exception: Image 'cetus' does not accept attributes 'surprised'.
 
-Windows-11-10.0.26200-SP0 AMD64
-Ren'Py 8.5.3.26051504
-HeartsDepthDEMO 4.0
-Thu Oct  1 19:27:41 2026
+Windows-11-10.0.26300-SP0 AMD64
+Ren'Py 8.6.2.26112614
+HeartsDepthDEMO 4.1
+Fri Dec  4 18:44:06 2026
