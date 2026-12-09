@@ -51,4 +51,5 @@ default lookedatplants = False
 default mural = False
 default keystone = False
 default caressing = False
+default saveprincefail = False
 ######################################################################

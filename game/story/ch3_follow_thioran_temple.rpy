@@ -651,22 +651,28 @@ label statuepuzzlefinished:
 
     "The prince suddenly pushes me away as heavy debris comes rushing towards us."
 
-    scene bg sea:
-        fit "contain"
-    show thioran frown at thioran_center with dissolve
+    #SCENE CHANGE - WHITE SCREEN
+    scene bg white with dissolve
 
     y mermaid shocked "Prince Thioran!"
+
+    scene bg sea:
+        fit "contain"
+        subpixel True additive 0.0 blur 10.01 matrixcolor InvertMatrix(0.0)*ContrastMatrix(1.0)*SaturationMatrix(1.0)*BrightnessMatrix(0.0)*HueMatrix(0.0)
+    show thioran frown at thioran_center
+    with Dissolve (2.5)
 
     "When the dust settles, I see Prince Thioran trapped under the rubble."
 
     p "Go! The city is just ahead!"
 
-    y "What? I'm not leaving without you!"
+    y mermaid shocked "What? I'm not leaving without you!"
 
     menu savetheprince:
         "Save the prince!"
         "Pull him out!":
             #fucked up saving him = true
+            $saveprincefail = True
             "..." with hpunch
             "It's no use. He's trapped."
             #Sfx seastormrumble
@@ -703,7 +709,7 @@ label statuepuzzlefinished:
 
     "My heart feels like it's beating out of my chest."
 
-    "..."
+    hide thioran with dissolve
 
     #SCENE CHANGE - MARIS LUMINA
 
@@ -770,7 +776,7 @@ label statuepuzzlefinished:
 
     c "There you are. I was about to send guards out to search for the two of you."
 
-    show cetus
+    show cetus displeased with dissolve
     "He pauses after noticing the prince."
 
     c "What happened?"
@@ -780,7 +786,7 @@ label statuepuzzlefinished:
     show cetus shocked with dissolve
     c "{i}What?{/i} To come this close to the city...she's getting bolder."
 
-    show cetus neutral with dissolve
+    show cetus displeased with dissolve
     c "No, never mind that. We must get you treated first."
 
     "Cetus takes Prince Thioran from me."
@@ -823,8 +829,6 @@ label statuepuzzlefinished:
 
     "..."
 
-    "I feel exhausted...but my thoughts are racing."
-
     "After some time, Cetus returns."
 
     show cetus at cetus_center:
@@ -860,14 +864,17 @@ label statuepuzzlefinished:
     y sad "..."
 
     #If player picked wrong choice first for freeing Thio:
-    c "Still, I suppose I should be satisfied that the two of you came back alive."
-    c "The relic will have to wait until the storm has settled."
+    if saveprincefail == True:
+        c "Still, I suppose I should be satisfied that the two of you came back alive."
+        c "The relic will have to wait until the storm has settled."
 
     #If player picked right choice for freeing Thio: (+cetus)
-    c "Still, you did well by bringing him back in one piece."
-    c "Rest for now, [y] Finch. The relic can wait until the storm has settled."
+    else:
+        $cetus_points += 1;
+        c "Still, you did well by bringing him back in one piece."
+        c "Rest for now, [y] Finch. The relic can wait until the storm has settled."
 
-    y "Ah, wait! We did find something at the temple."
+    y neutral "Ah, wait! We did find something at the temple."
 
     "I take the hairpin out of my purse and hand it over to Cetus."
 
@@ -903,7 +910,7 @@ label statuepuzzlefinished:
 
 
     menu:
-        "But..."
+        y nervous "But..."
         "Wouldn't you rather handle it yourself?":
             #+cetus
             $ cetus_points += 1;
@@ -922,7 +929,7 @@ label statuepuzzlefinished:
 
     "I start writing my name, but the pen glides as if it has a mind of its own, taking my hand with it."
 
-    y "...!"
+    y shocked "...!"
 
     "An intricate web of glowing lines appear above the scroll."
 

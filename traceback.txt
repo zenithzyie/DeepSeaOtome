@@ -7,12 +7,9 @@ While running game code:
     call ch2_castle_escaperoom from _call_ch2_castle_escaperoom
   File "game/story/ch2_follow_thioran_escaperoom.rpy", line 608, in script call
     call ch3_office_temple from _call_ch3_office_temple
-  File "game/story/ch3_follow_thioran_temple.rpy", line 774, in script
-    show cetus surprised
-  File "game/plugins/layered_image_mask_tips.rpy", line 159, in cutin_show
-    return OG_SHOW(name, at_list, layer, *args, **kwargs)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Exception: Image 'cetus' does not accept attributes 'surprised'.
+  File "game/story/ch3_follow_thioran_temple.rpy", line 718, in script
+    with Dissolve
+Exception: Expected transition to return a displayable, not a <partial <class 'renpy.display.transition.Dissolve'> () {'old_widget': <renpy.display.layout.Fixed object at 0x0000000008218650>, 'new_widget': <renpy.display.layout.Fixed object at 0x0000000008219790>}>
 
 -- Full Traceback ------------------------------------------------------------
 
@@ -23,37 +20,39 @@ Traceback (most recent call last):
     call ch2_castle_escaperoom from _call_ch2_castle_escaperoom
   File "game/story/ch2_follow_thioran_escaperoom.rpy", line 608, in script call
     call ch3_office_temple from _call_ch3_office_temple
-  File "game/story/ch3_follow_thioran_temple.rpy", line 774, in script
-    show cetus surprised
-  File "renpy/ast.py", line 1401, in execute
-    show_imspec(self.imspec, atl=getattr(self, "atl", None))
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/ast.py", line 754, in show_imspec
-    renpy.config.show(
-    ~~~~~~~~~~~~~~~~~^
-        name, at_list=at_list, layer=layer, what=expression, zorder=zorder, tag=tag, behind=behind, atl=atl
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/story/ch3_follow_thioran_temple.rpy", line 718, in script
+    with Dissolve
+  File "renpy/ast.py", line 1645, in execute
+    renpy.exports.with_statement(trans, paired=paired)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/statementexports.py", line 253, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/core.py", line 1578, in do_with
+    return self.interact(
+           ~~~~~~~~~~~~~^
+        trans_pause=True, suppress_overlay=not renpy.config.overlay_during_with, mouse="with", clear=clear
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     )
     ^
-  File "game/plugins/layered_image_mask_tips.rpy", line 159, in cutin_show
-    return OG_SHOW(name, at_list, layer, *args, **kwargs)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/exports/displayexports.py", line 503, in show
-    if not base.find_target() and renpy.config.missing_show:
-           ~~~~~~~~~~~~~~~~^^                               
-  File "renpy/display/image.py", line 444, in find_target
-    self.target = target._duplicate(a)
-                  ~~~~~~~~~~~~~~~~~^^^
-  File "renpy/common/00layeredimage_ren.py", line 765, in _duplicate
-    args.extraneous()
-    ~~~~~~~~~~~~~~~^^
-  File "renpy/display/displayable.py", line 119, in extraneous
-    raise Exception(
+  File "renpy/display/core.py", line 2389, in interact
+    repeat, rv = self.interact_core(
+                 ~~~~~~~~~~~~~~~~~~^
+        preloads=preloads,
+        ^^^^^^^^^^^^^^^^^^
     ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
     )
-Exception: Image 'cetus' does not accept attributes 'surprised'.
+    ^
+  File "renpy/display/core.py", line 2858, in interact_core
+    trans = instantiate_transition(None, old_root, layers_root)
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/core.py", line 2777, in instantiate_transition
+    raise Exception("Expected transition to return a displayable, not a {!r}".format(trans))
+Exception: Expected transition to return a displayable, not a <partial <class 'renpy.display.transition.Dissolve'> () {'old_widget': <renpy.display.layout.Fixed object at 0x0000000008218650>, 'new_widget': <renpy.display.layout.Fixed object at 0x0000000008219790>}>
 
 Windows-11-10.0.26300-SP0 AMD64
 Ren'Py 8.6.2.26112614
 HeartsDepthDEMO 4.1
-Fri Dec  4 18:44:06 2026
+Tue Dec  8 19:53:18 2026
