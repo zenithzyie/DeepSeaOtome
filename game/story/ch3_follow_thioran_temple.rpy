@@ -221,7 +221,7 @@ label ch3_office_temple:
     "Let's see...Cetus did tell me the relic could be anything."
 
 label statuepuzzlestart:
-    show thioran neutral at thioran_center
+    show thioran neutral at thioran_center with dissolve
     menu:
         ny neutral "[ lookaroundtemple ]"
     #After the first choice "Where should I look next?"
@@ -251,6 +251,7 @@ label statuepuzzlestart:
                     "What should I do?"
                     #minus thio points
                     "Pretend you know what he's talking about.":
+                        $prince_points -=1;
                         y "Oh right. Haha, of course. The founding story."
                         "I quickly glance at the walls."
                         y "The one where the...pink...starfish conquered the blue jellyfish land."
@@ -290,7 +291,7 @@ label statuepuzzlestart:
                 #Show mural CG 4
                 p "Now armed with magic and light, they rose up against the Great Ones and vanquished them once and for all."
                 p "But their victory was not without a cost."
-                p "Maris had been struck a fatal blow through her chest, and succumbed to her wounds shortly after."
+                p "Maris had been struck a {color=#f2b950}fatal blow through her chest{/color}, and succumbed to her wounds shortly after."
 
                 #Show mural CG 5
                 p "Lumina was then crowned the first king of merkind."
@@ -323,7 +324,7 @@ label statuepuzzlestart:
                         p "No. Only those descended from Maris's students can use magic now."
                         p "The King Regent is one of them."
                         y "And Skylla?"
-                        show thioran frown
+                        show thioran frown with dissolve
                         p "Yes."
                         y "Ah, I see."
                         "It would have been great if I could learn magic to undo the curse myself..."
@@ -391,7 +392,7 @@ label statuepuzzlestart:
                 "It'd make sense if the relic was hidden in her heart, right?"
                 "I pat down the statue."
                 "There's no response from it, but..."
-                show thioran perturbed
+                show thioran perturbed with dissolve
                 p "What are you doing? Why are you caressing the statue?"
                 y "{i}Huh?{/i}" with screenShake
                 y "Oh, no, I was just...er..."
@@ -481,6 +482,7 @@ label statuepuzzlestart:
                 "It couldn't hurt to take one, right?"
                 "Pluck a flower from the vines.":
                     #+cetus
+                    $cetus_points +=1;
                     "I discreetly pick a flower."
                     "It looks rather elegant. It seems like the kind of thing Cetus might like."
                     $ keystone = True
@@ -489,6 +491,7 @@ label statuepuzzlestart:
 
                 "Pick a fallen flower from the ground.":
                     #+thio
+                    $prince_points +=1;
                     "I discreetly pick up a flower off the ground."
                     "The blue coloring reminds me of the prince."
                     "...though I should keep that to myself."
@@ -504,7 +507,7 @@ label statuepuzzlefinished:
 
     y "Oh!"
 
-    show thioran angry
+    show thioran angry with dissolve
     p "What are you doing? Let go of that!"
 
     "The prince quickly pulls my hand away from the statue."
@@ -734,8 +737,9 @@ label statuepuzzlefinished:
             y "But I didn't want to leave you behind."
 
         "I couldn't just leave you behind.":
-            y "I know you were trying to keep me safe too."
             #+thio points
+            $prince_points +=1;
+            y "I know you were trying to keep me safe too."
 
     p "I...ugh."
 
