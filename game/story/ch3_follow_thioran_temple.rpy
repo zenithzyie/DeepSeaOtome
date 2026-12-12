@@ -575,7 +575,7 @@ label statuepuzzlefinished:
 
     "The currents are starting to pick up."
 
-    p "The storm is approaching."
+    p "A storm is approaching."
 
     y "We'd better head back quickly."
 
@@ -742,6 +742,7 @@ label statuepuzzlefinished:
             y "I know you were trying to keep me safe too."
 
     p "I...ugh."
+    #pained effect here
 
     "Whatever else he was trying to say gets cut off by a grimace of pain."
 
@@ -843,7 +844,7 @@ label statuepuzzlefinished:
 
     c "It seems luck was on his side today. He will be fine after some rest."
 
-    y "Really? Oh thank goodness..."
+    y "Really? Thank goodness..."
 
     "That rubble that landed on him was so heavy. I'm glad it wasn't worse."
 
@@ -870,15 +871,13 @@ label statuepuzzlefinished:
     #If player picked wrong choice first for freeing Thio:
     if saveprincefail == True:
         c "Still, I suppose I should be satisfied that the two of you came back alive."
-        c "The relic will have to wait until the storm has settled."
 
     #If player picked right choice for freeing Thio: (+cetus)
     else:
         $cetus_points += 1;
         c "Still, you did well by bringing him back in one piece."
-        c "Rest for now, [y] Finch. The relic can wait until the storm has settled."
 
-    y neutral "Ah, wait! We did find something at the temple."
+    y neutral "We also found something at the temple."
 
     "I take the hairpin out of my purse and hand it over to Cetus."
 
@@ -900,9 +899,9 @@ label statuepuzzlefinished:
 
     y flustered "We have them! I just haven't seen an underwater pen before."
 
-    "Come to think of it, the 'hairpin' I used to escape my room yesterday was next to a letter...That must have been a pen as well."
+    "Come to think of it, this looks rather similar to the 'hairpin' I used to escape my room yesterday. That must've been a pen too."
 
-    y shocked "If it's a relic, then...what does it do?"
+    y shocked "If it's a magical pen, then...what does it do?"
 
     c "A question for the ages."
 
@@ -925,93 +924,59 @@ label statuepuzzlefinished:
         "Is that safe?":
             #+thioran
             $ prince_points +=1;
-            y "The magic won't hurt me, will it?"
+            y "The magic won't be dangerous, will it?"
             c "I suppose we're about to find out."
             y "..."
 
-    "The end is sharp, and doesn't seem to use ink. I'll just try scratching the paper, then...?"
+    "The end is sharp and doesn't seem to use ink. I'll just try scratching the paper, then...?"
 
-    "I start writing my name, but the pen glides as if it has a mind of its own, taking my hand with it."
+    "I move to start writing my name, but the pen glides as if it has a mind of its own, taking my hand with it."
 
     y shocked "...!"
 
     "An intricate web of glowing lines appear above the scroll."
 
-    y "It's...drawing something."
+    y "It's drawing something!"
 
-    "When the pen finally stops, a completed drawing is floating in front of me."
+    "When the pen finally stops, a completed illustration is floating in front of me."
 
-    #show drawing 1
+    #show relic drawing
 
     c "A scrollmaker's wheel. Likely the very one that created this scroll."
 
-    "So this is how mermaids make paper."
-
-    "I wonder..."
-
-    "I still have the other pen in my bag."
-
-    "..."
-
-    "Let's see..."
-
-    c "Fascinating."
-
-    #show drawing 2
-
-    "It's a...mermaid."
-
-    "She appears to be writing something."
-
-    "I wonder if she was the previous owner of the pen?"
-
-    if letter == True:
-        "She must have been the one who wrote that letter. I can't tell if Cetus recognizes her or not..."
-
     c "This relic seems to draw an object's history."
 
-    y "It's a memory of the past, just like a photograph."
-    
-    "I wonder how this relic came to be in the temple? It must have been hidden there for a reason."
+    #hide relic drawing
 
-    "..."
+    y "...It reveals a memory of the past, just like a photograph."
+
+    "I carefully place the pen on the desk." 
+
+    "I wonder how this relic came to be in the temple? It must have been hidden there for a reason."
 
     "More importantly..."
 
+
     menu:
         "Now that you have this relic, can I go home?":
-            c "YForgotten our deal already, have you? It'll take more than one relic to stop the siren."
-            y "Right..."
+            c "Forgotten our deal already, have you? It'll take more than one relic to stop the siren."
+            y neutral   "Right..."
             "I thought as much...well, it was worth a shot!"
+            c "Return to your room for the night. We shall continue this discussion once the storm has settled."
 
         "Where should I look for the next relic?":
-            #+cetus
-            $ cetus_points += 1;
-            c "I can commend your enthusiasm, but there's no sense in having you swept away by the storm before it's settled."
-            y "...You're right."
-            "Can't he at least give me a hint?"
+           
+        #If player picked wrong choice first for freeing Thio:
+            if saveprincefail == True:
+                c "The relic will have to wait until the storm has settled."
+                c "Return to your room for the night. We shall continue this discussion tomorrow."
+        #If player picked right choice for freeing Thio: (+cetus)
+            else:
+                $cetus_points += 1;
+                c "Rest for now, [y] Finch. The relic can wait until the storm has settled."
+                c "We shall continue this discussion tomorrow."
 
-c "Hold onto it closely for now."
-
-y "But don't you need it?"
-
-c "Eventually, yes. Until then, you may find it useful for locating other relics."
-
-y "..."
-
-"Does this mean I've earned his trust? Or am I somehow still being tested?"
-
-"I hope I don't lose it somehow..."
-
-c "Relics have a way of finding their way back to their owners. Not even the siren herself could pry it from your hands."
-
-"Cetus must've read the look on my face."
-
-y "I see."
-
-c "Return to your room for the night. We shall continue this discussion after the storm has passed."
-
-y "Yes, I am rather tired. Good night, Lord Cetus."
+y neutral "Yes, I am rather tired. Good night, Lord Cetus."
 
 
 #SCENE CHANGE - BLACK SCREEN

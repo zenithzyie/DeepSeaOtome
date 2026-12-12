@@ -1,17 +1,9 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/story/script.rpy", line 65, in script call
-    call chapter1 from _call_chapter1
-  File "game/story/ch2_follow_thioran_beginning.rpy", line 515, in script call
-    call ch2_castle_escaperoom from _call_ch2_castle_escaperoom
-  File "game/story/ch2_follow_thioran_escaperoom.rpy", line 608, in script call
-    call ch3_office_temple from _call_ch3_office_temple
-  File "game/story/ch3_follow_thioran_temple.rpy", line 718, in script
-    with Dissolve
-Exception: Expected transition to return a displayable, not a <partial <class 'renpy.display.transition.Dissolve'> () {'old_widget': <renpy.display.layout.Fixed object at 0x0000000008218650>, 'new_widget': <renpy.display.layout.Fixed object at 0x0000000008219790>}>
+NameError: name 'n' is not defined
 
--- Full Traceback ------------------------------------------------------------
+During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
   File "game/story/script.rpy", line 65, in script call
@@ -20,39 +12,47 @@ Traceback (most recent call last):
     call ch2_castle_escaperoom from _call_ch2_castle_escaperoom
   File "game/story/ch2_follow_thioran_escaperoom.rpy", line 608, in script call
     call ch3_office_temple from _call_ch3_office_temple
-  File "game/story/ch3_follow_thioran_temple.rpy", line 718, in script
-    with Dissolve
-  File "renpy/ast.py", line 1645, in execute
-    renpy.exports.with_statement(trans, paired=paired)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/exports/statementexports.py", line 253, in with_statement
-    return renpy.game.interface.do_with(trans, paired, clear=clear)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/core.py", line 1578, in do_with
-    return self.interact(
-           ~~~~~~~~~~~~~^
-        trans_pause=True, suppress_overlay=not renpy.config.overlay_during_with, mouse="with", clear=clear
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "renpy/display/core.py", line 2389, in interact
-    repeat, rv = self.interact_core(
-                 ~~~~~~~~~~~~~~~~~~^
-        preloads=preloads,
-        ^^^^^^^^^^^^^^^^^^
-    ...<4 lines>...
-        **kwargs,
-        ^^^^^^^^^
-    )
-    ^
-  File "renpy/display/core.py", line 2858, in interact_core
-    trans = instantiate_transition(None, old_root, layers_root)
-            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/core.py", line 2777, in instantiate_transition
-    raise Exception("Expected transition to return a displayable, not a {!r}".format(trans))
-Exception: Expected transition to return a displayable, not a <partial <class 'renpy.display.transition.Dissolve'> () {'old_widget': <renpy.display.layout.Fixed object at 0x0000000008218650>, 'new_widget': <renpy.display.layout.Fixed object at 0x0000000008219790>}>
+  File "game/story/ch3_follow_thioran_temple.rpy", line 957, in script
+    n neutral "More importantly..."
+Exception: Sayer 'n' is not defined.
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "renpy/ast.py", line 626, in eval_who
+    return renpy.python.py_eval(who)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "renpy/python.py", line 1294, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1287, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<none>", line 1, in <module>
+NameError: name 'n' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "game/story/script.rpy", line 65, in script call
+    call chapter1 from _call_chapter1
+  File "game/story/ch2_follow_thioran_beginning.rpy", line 515, in script call
+    call ch2_castle_escaperoom from _call_ch2_castle_escaperoom
+  File "game/story/ch2_follow_thioran_escaperoom.rpy", line 608, in script call
+    call ch3_office_temple from _call_ch3_office_temple
+  File "game/story/ch3_follow_thioran_temple.rpy", line 957, in script
+    n neutral "More importantly..."
+  File "renpy/ast.py", line 2996, in execute
+    Say.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "renpy/ast.py", line 981, in execute
+    who = eval_who(self.who, self.who_fast)
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/ast.py", line 628, in eval_who
+    raise Exception("Sayer '%s' is not defined." % who)
+Exception: Sayer 'n' is not defined.
 
 Windows-11-10.0.26300-SP0 AMD64
 Ren'Py 8.6.2.26112614
 HeartsDepthDEMO 4.1
-Tue Dec  8 19:53:18 2026
+Sat Dec 12 14:23:30 2026
